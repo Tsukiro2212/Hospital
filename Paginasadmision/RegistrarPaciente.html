@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdmicion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RegistrarPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Registrar paciente
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntradasYSalidas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Entradas y salidas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="AsignarArea.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Asignar area
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="BuscarPaciente.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Buscar paciente
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0"><i class="fas fa-user-plus me-2"></i>Registrar Nuevo Paciente</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="formRegistroPaciente">
+                                <!-- Datos Personales -->
+                                <h5 class="text-primary mb-3"><i class="fas fa-id-card me-2"></i>Datos Personales</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Nombre(s) <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Apellido Paterno <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Apellido Materno</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Sexo <span class="text-danger">*</span></label>
+                                        <select class="form-select" required>
+                                            <option value="">Seleccionar...</option>
+                                            <option value="M">Masculino</option>
+                                            <option value="F">Femenino</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Teléfono</label>
+                                        <input type="tel" class="form-control" placeholder="10 dígitos">
+                                    </div>
+                                </div>
+
+                                <!-- Número de Seguro Social -->
+                                <h5 class="text-primary mb-3"><i class="fas fa-shield-alt me-2"></i>Seguro Social</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">¿Cuenta con número de seguro social?</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tieneSeguro" id="siSeguro" value="si" checked>
+                                            <label class="form-check-label" for="siSeguro">Sí, tiene número de seguro</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tieneSeguro" id="noSeguro" value="no">
+                                            <label class="form-check-label" for="noSeguro">No tiene número de seguro (Generar nuevo)</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" id="campoSeguro">
+                                        <label class="form-label fw-semibold">Número de Seguro Social</label>
+                                        <input type="text" class="form-control" id="numeroSeguro" placeholder="Ej: 223107252">
+                                        <small class="text-muted">Si no tiene, se generará automáticamente</small>
+                                    </div>
+                                    <div class="col-12" id="seguroGenerado" style="display:none;">
+                                        <div class="alert alert-success">
+                                            <i class="fas fa-check-circle me-2"></i>
+                                            <strong>Número de Seguro Generado:</strong> <span id="numeroGenerado"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Domicilio -->
+                                <h5 class="text-primary mb-3"><i class="fas fa-home me-2"></i>Domicilio</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-semibold">Calle <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label fw-semibold">Número Ext.</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label fw-semibold">Número Int.</label>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Colonia <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Código Postal</label>
+                                        <input type="text" class="form-control" maxlength="5">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Municipio <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Estado <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- Motivo de Ingreso -->
+                                <h5 class="text-primary mb-3"><i class="fas fa-notes-medical me-2"></i>Información de Ingreso</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Motivo de Ingreso <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" rows="3" required placeholder="Describa el motivo de ingreso del paciente"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Tipo de Ingreso</label>
+                                        <select class="form-select">
+                                            <option value="">Seleccionar...</option>
+                                            <option value="urgencia">Urgencia</option>
+                                            <option value="programado">Programado</option>
+                                            <option value="referencia">Por Referencia</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Botones -->
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button type="reset" class="btn btn-secondary">
+                                        <i class="fas fa-times me-2"></i>Cancelar
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Registrar Paciente
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+        
+        
+                <div class="col-md-10 col-12 text-center">
+          
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+  
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Auditoria</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+      
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdministracion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Informe.html" class="nav-link fw-semibold px-3 text-primary">
+                                   Informe de Gastos
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InformeIngresos.html" class="nav-link fw-semibold px-3 text-primary">
+                               Informe de Ingresos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="GestdeFacturas.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Gestión de Facturas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Auditoria.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Auditorías
+                            </a>
+                        </li>
+
+                     
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ <main class="container my-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-search"></i> Auditorías del Sistema
+        </h2>
+        <p class="text-muted">Consulta el historial de modificaciones realizadas dentro del sistema.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="card-title text-primary fw-semibold mb-3">
+                <i class="bi bi-clock-history"></i> Historial de Modificaciones
+            </h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center">
+                    <thead class="table-primary">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col"><i class="bi bi-person"></i> Usuario</th>
+                            <th scope="col"><i class="bi bi-pencil-square"></i> Acción Realizada</th>
+                            <th scope="col"><i class="bi bi-grid"></i> Módulo</th>
+                            <th scope="col"><i class="bi bi-calendar-event"></i> Fecha</th>
+                            <th scope="col"><i class="bi bi-clock"></i> Hora</th>
+                 <th scope="col"> </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>medico01@hcu.hospital.mx</td>
+                            <td>Modificó factura #1024</td>
+                            <td>Gestión de Facturas</td>
+                            <td>2025-11-08</td>
+                            <td>14:23</td>
+                            <td>    <!-- Botón que activa el modal -->
+                <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#detalleModal1">
+                    <i class="bi bi-eye"></i> Ver Detalles
+                </button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>enfermeria02@hcu-hospital.mx</td>
+                            <td>Generó informe de ingresos</td>
+                            <td>Informe de Ingresos</td>
+                            <td>2025-11-07</td>
+                            <td>10:42</td>
+                            <td>    <!-- Botón que activa el modal -->
+                <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#detalleModal2">
+                    <i class="bi bi-eye"></i> Ver Detalles
+                </button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>admin03@hcu-hospital.mx</td>
+                            <td>Eliminó registro de gasto #57</td>
+                            <td>Informe de Gastos</td>
+                            <td>2025-11-06</td>
+                            <td>18:10</td>
+                            <td>    <!-- Botón que activa el modal -->
+                <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#detalleModal3">
+                    <i class="bi bi-eye"></i> Ver Detalles
+                </button></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>finanzas04@hcu-hospital.mx</td>
+                            <td>Actualizó datos de paciente</td>
+                            <td>Admisión</td>
+                            <td>2025-11-05</td>
+                            <td>09:33</td>
+                            <td>    <!-- Botón que activa el modal -->
+                <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#detalleModal4">
+                    <i class="bi bi-eye"></i> Ver Detalles
+                </button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+            
+                <button class="btn btn-outline-secondary px-4 fw-semibold">
+                    <i class="bi bi-file-earmark-arrow-down"></i> Exportar Reporte
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal admin01 -->
+<div class="modal fade" id="detalleModal1" tabindex="-1" aria-labelledby="detalleModalLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="detalleModalLabel1">
+                    <i class="bi bi-info-circle"></i> Detalle de Auditoría - admin01
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Usuario:</strong> medico01@hcu.hospital.mx</p>
+                <p><strong>Acción:</strong> Modificó factura #1024</p>
+                <p><strong>Módulo:</strong> Gestión de Facturas</p>
+                <p><strong>Fecha:</strong> 2025-11-08</p>
+                <p><strong>Hora:</strong> 14:23</p>
+                <hr>
+                <p><i class="bi bi-journal-text"></i> <strong>Descripción detallada:</strong></p>
+                <p>El usuario <strong>medico01@hcu.hospital.mx</strong> realizó una modificación en la factura número <strong>#1024</strong>, actualizando el monto y observaciones. El registro quedó almacenado automáticamente en el historial del sistema.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cerrar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-share"></i> Exportar Detalle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal contabilidad02 -->
+<div class="modal fade" id="detalleModal2" tabindex="-1" aria-labelledby="detalleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="detalleModalLabel2">
+                    <i class="bi bi-info-circle"></i> Detalle de Auditoría - contabilidad02
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Usuario:</strong> enfermeria02@hcu-hospital.mx</p>
+                <p><strong>Acción:</strong> Generó informe de ingresos</p>
+                <p><strong>Módulo:</strong> Informe de Ingresos</p>
+                <p><strong>Fecha:</strong> 2025-11-07</p>
+                <p><strong>Hora:</strong> 10:42</p>
+                <hr>
+                <p><i class="bi bi-journal-text"></i> <strong>Descripción detallada:</strong></p>
+                <p>El usuario <strong>enfermeria02@hcu-hospital.mx</strong> generó un nuevo informe de ingresos del mes en curso. Los datos fueron recopilados desde el módulo de facturación y enviados al sistema para validación contable.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cerrar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-share"></i> Exportar Detalle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal admin01 (2º acción) -->
+<div class="modal fade" id="detalleModal3" tabindex="-1" aria-labelledby="detalleModalLabel3" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="detalleModalLabel3">
+                    <i class="bi bi-info-circle"></i> Detalle de Auditoría - admin01
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Usuario:</strong> admin03@hcu-hospital.mx</p>
+                <p><strong>Acción:</strong> Eliminó registro de gasto #57</p>
+                <p><strong>Módulo:</strong> Informe de Gastos</p>
+                <p><strong>Fecha:</strong> 2025-11-06</p>
+                <p><strong>Hora:</strong> 18:10</p>
+                <hr>
+                <p><i class="bi bi-journal-text"></i> <strong>Descripción detallada:</strong></p>
+                <p>El usuario <strong>admin03@hcu-hospital.mx</strong> eliminó el registro de gasto <strong>#57</strong> debido a una duplicidad detectada. La acción fue validada por el sistema y registrada en el log de auditorías.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cerrar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-share"></i> Exportar Detalle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal soporte03 -->
+<div class="modal fade" id="detalleModal4" tabindex="-1" aria-labelledby="detalleModalLabel4" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="detalleModalLabel4">
+                    <i class="bi bi-info-circle"></i> Detalle de Auditoría - soporte03
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Usuario:</strong> finanzas04@hcu-hospital.mx</p>
+                <p><strong>Acción:</strong> Actualizó datos de paciente</p>
+                <p><strong>Módulo:</strong> Admisión</p>
+                <p><strong>Fecha:</strong> 2025-11-05</p>
+                <p><strong>Hora:</strong> 09:33</p>
+                <hr>
+                <p><i class="bi bi-journal-text"></i> <strong>Descripción detallada:</strong></p>
+                <p>El usuario <strong>finanzas04@hcu-hospital.mx</strong> actualizó los datos personales y de contacto de un paciente. Los cambios fueron verificados y guardados correctamente en el módulo de admisión.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cerrar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-share"></i> Exportar Detalle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+    
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+              <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+            </div>
+            
+            <div class="col-md-10 col-12 text-center">
+              <div class="d-flex justify-content-center gap-3 mb-2">
+                <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                  <i class="fab fa-facebook-f fa-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                  <i class="fab fa-instagram fa-lg"></i>
+                </a>
+                <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                  <i class="fab fa-tiktok fa-lg"></i>
+                </a>
+                <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                  <i class="fab fa-whatsapp fa-lg"></i>
+                </a>
+              </div>
+      
+              <div>
+                <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+              </div>
+            </div>
+          </div>
+        </div>
+    </footer>
+
+    
+  <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

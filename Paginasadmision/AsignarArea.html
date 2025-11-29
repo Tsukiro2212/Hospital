@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdmicion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RegistrarPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Registrar paciente
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntradasYSalidas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Entradas y salidas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="AsignarArea.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Asignar area
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="BuscarPaciente.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Buscar paciente
+                            </a>
+                        </li>
+
+                        
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center text-primary fw-bold mb-4">
+                <i class="fas fa-hospital-user me-2"></i>Asignación de Área Médica
+            </h2>
+
+            <!-- Buscar Paciente -->
+            <div class="row mb-4">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-search me-2"></i>Buscar Paciente</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label class="form-label fw-semibold">Número de Seguro Social <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Ej: 223107252" value="223107252">
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button type="button" class="btn btn-primary w-100">
+                                        <i class="fas fa-search me-2"></i>Buscar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Información del Paciente (visible como ejemplo) -->
+                            <div class="mt-4">
+                                <div class="alert alert-info">
+                                    <h6 class="alert-heading"><i class="fas fa-user me-2"></i>Datos del proyecto</h6>
+                                    <hr>
+                                    <p class="mb-1"><strong>Nombre(s):</strong> Alejandro Luna Espejel, Karla Celeste Chavez Castillo</p>
+                                    <p class="mb-1"><strong>Nombre del proyecto:</strong> Pagina Recidencias</p>
+                                    <p class="mb-1"><strong>Desarrollo:</strong> Creacion de una Pagina web que facilite la gestion de las residencias profecionales</p>
+                                    <p class="mb-0"><strong>Numero de contorl</strong> 223107252, 223107402</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selección de Área -->
+            <div>
+                <h4 class="text-center text-primary mb-4">Seleccione el Área Médica</h4>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-2 border-primary bg-light">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-stethoscope fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">MED - Medicina Interna</h5>
+                                <p class="text-muted small mb-2">Atención de enfermedades internas y crónicas</p>
+                                <span class="badge bg-success">Disponible: 8/15 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-user-md fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">CIR - Cirugía General</h5>
+                                <p class="text-muted small mb-2">Procedimientos quirúrgicos generales</p>
+                                <span class="badge bg-success">Disponible: 5/12 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-child fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">PED - Pediatría</h5>
+                                <p class="text-muted small mb-2">Atención médica para niños y adolescentes</p>
+                                <span class="badge bg-success">Disponible: 6/10 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-baby fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">OBS - Obstetricia</h5>
+                                <p class="text-muted small mb-2">Atención de embarazo, parto y posparto</p>
+                                <span class="badge bg-warning text-dark">Disponible: 2/8 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-heartbeat fa-3x text-danger"></i>
+                                </div>
+                                <h5 class="card-title">UCI - Cuidados Intensivos</h5>
+                                <p class="text-muted small mb-2">Atención crítica especializada</p>
+                                <span class="badge bg-danger">Disponible: 1/6 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-baby-carriage fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">NEON - Neonatología</h5>
+                                <p class="text-muted small mb-2">Cuidado intensivo de recién nacidos</p>
+                                <span class="badge bg-success">Disponible: 4/8 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-ribbon fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">ONC - Oncología</h5>
+                                <p class="text-muted small mb-2">Tratamiento de cáncer y hematología</p>
+                                <span class="badge bg-success">Disponible: 3/10 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-bone fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">TRAU - Traumatología</h5>
+                                <p class="text-muted small mb-2">Lesiones del sistema musculoesquelético</p>
+                                <span class="badge bg-success">Disponible: 7/12 camas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-clock fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title">OBSCORTA - Observación</h5>
+                                <p class="text-muted small mb-2">Corta estancia y urgencias de admisión</p>
+                                <span class="badge bg-success">Disponible: 10/15 camas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Asignación -->
+                <div class="text-center">
+                    <button type="button" class="btn btn-success btn-lg">
+                        <i class="fas fa-check-circle me-2"></i>Confirmar Asignación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+        
+        
+                <div class="col-md-10 col-12 text-center">
+          
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+  
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    
+</body>
+</html>

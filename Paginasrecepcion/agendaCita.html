@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Agendar Cita - HCU</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light border-bottom shadow-sm bg-white">
+      <div class="container">
+        <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase">
+          HCU
+        </a> 
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="offcanvas offcanvas-start fs-5 bg-warning" id="offcanvasNavbar" style="width: 300px !important;">
+          <div class="offcanvas-header text-white">
+            <h5 class="offcanvas-title fs-2">M E N U</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+          </div>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="IniRecepcion.html" class="nav-link fw-semibold px-3 text-primary">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a href="agendaCita.html" class="nav-link fw-semibold px-3 active text-primary">Agenda de Citas</a>
+            </li>
+            <li class="nav-item">
+              <a href="ConsCitas.html" class="nav-link fw-semibold px-3 text-primary">Consultar Citas</a>
+            </li>
+            <li class="nav-item">
+              <a href="ConfCancelacion.html" class="nav-link fw-semibold px-3 text-primary">Confirmación / Cancelación</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-4">
+    <!-- Encabezado de la página -->
+    <div class="row mb-4">
+      <div class="col">
+        <h2 class="text-primary mb-1">
+          <i class="bi bi-calendar-plus"></i> Agendar Nueva Cita
+        </h2>
+        <p class="text-muted">Complete el formulario para agendar una cita médica</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- COLUMNA IZQUIERDA: Formulario Principal -->
+      <div class="col-lg-8">
+        <!-- Card del Formulario -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-person-fill"></i> Datos del Paciente</h5>
+          </div>
+          <div class="card-body">
+            <form id="citaForm" novalidate>
+              <div class="row g-3">
+                <!-- Nombre Completo -->
+                <div class="col-md-6">
+                  <label for="pacienteNombre" class="form-label fw-semibold">
+                    <i class="bi bi-person"></i> Nombre Completo <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" id="pacienteNombre" placeholder="Ej. Juan Pérez García" required>
+                  <div class="invalid-feedback">Por favor ingrese el nombre completo del paciente.</div>
+                </div>
+
+                <!-- NSS -->
+                <div class="col-md-6">
+                  <label for="nss" class="form-label fw-semibold">
+                    <i class="bi bi-card-text"></i> Número de Seguro Social (NSS)
+                  </label>
+                  <input type="text" class="form-control" id="nss" placeholder="12345678901" maxlength="11">
+                  <small class="text-muted">11 dígitos</small>
+                </div>
+
+                <!-- Fecha de Nacimiento -->
+                <div class="col-md-6">
+                  <label for="fechaNacimiento" class="form-label fw-semibold">
+                    <i class="bi bi-calendar-heart"></i> Fecha de Nacimiento
+                  </label>
+                  <input type="date" class="form-control" id="fechaNacimiento">
+                </div>
+
+                <!-- Teléfono -->
+                <div class="col-md-6">
+                  <label for="telefono" class="form-label fw-semibold">
+                    <i class="bi bi-telephone"></i> Teléfono de Contacto
+                  </label>
+                  <input type="tel" class="form-control" id="telefono" placeholder="55-1234-5678">
+                </div>
+
+                <!-- Email -->
+                <div class="col-12">
+                  <label for="email" class="form-label fw-semibold">
+                    <i class="bi bi-envelope"></i> Correo Electrónico
+                  </label>
+                  <input type="email" class="form-control" id="email" placeholder="paciente@ejemplo.com">
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Card de Datos de la Cita -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-hospital"></i> Información de la Cita</h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <!-- Especialidad -->
+              <div class="col-md-6">
+                <label for="especialidad" class="form-label fw-semibold">
+                  <i class="bi bi-heart-pulse"></i> Especialidad <span class="text-danger">*</span>
+                </label>
+                <select id="especialidad" class="form-select" required>
+                  <option value="">Seleccione una especialidad</option>
+                  <option value="medicina_interna">Medicina Interna (adultos)</option>
+                  <option value="cirugia_general">Cirugía General</option>
+                  <option value="pediatria">Pediatría</option>
+                  <option value="obstetricia">Obstetricia/Maternidad</option>
+                  <option value="uci">Unidad de Cuidados Intensivos</option>
+                  <option value="oncologia">Oncología/Hematología</option>
+                  <option value="traumatologia">Traumatología/Ortopedia</option>
+                  <option value="psiquiatria">Psiquiatría</option>
+                  <option value="geriatria">Geriatría</option>
+                  <option value="rehabilitacion">Rehabilitación/Recuperación funcional</option>
+                  <option value="urgencias">Observación/Urgencias de admisión</option>
+                </select>
+                <div class="invalid-feedback">Seleccione una especialidad.</div>
+              </div>
+
+              <!-- Médico -->
+              <div class="col-md-6">
+                <label for="medico" class="form-label fw-semibold">
+                  <i class="bi bi-person-badge"></i> Médico <span class="text-danger">*</span>
+                </label>
+                <select id="medico" class="form-select" required disabled>
+                  <option value="">Primero seleccione especialidad</option>
+                </select>
+                <div class="invalid-feedback">Seleccione un médico.</div>
+              </div>
+
+              <!-- Fecha -->
+              <div class="col-md-4">
+                <label for="fecha" class="form-label fw-semibold">
+                  <i class="bi bi-calendar3"></i> Fecha <span class="text-danger">*</span>
+                </label>
+                <input id="fecha" type="date" class="form-control" required>
+                <div class="invalid-feedback">Seleccione una fecha válida.</div>
+              </div>
+
+              <!-- Hora -->
+              <div class="col-md-4">
+                <label for="hora" class="form-label fw-semibold">
+                  <i class="bi bi-clock"></i> Hora <span class="text-danger">*</span>
+                </label>
+                <select id="hora" class="form-select" required>
+                  <option value="">Seleccione hora</option>
+                  <option value="08:00">08:00 AM</option>
+                  <option value="09:00">09:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="13:00">01:00 PM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="15:00">03:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="17:00">05:00 PM</option>
+                </select>
+                <div class="invalid-feedback">Seleccione una hora.</div>
+              </div>
+
+              <!-- Consultorio -->
+              <div class="col-md-4">
+                <label for="consultorio" class="form-label fw-semibold">
+                  <i class="bi bi-door-open"></i> Consultorio
+                </label>
+                <input id="consultorio" type="text" class="form-control" placeholder="Ej. 203" readonly>
+                <small class="text-muted">Se asigna automáticamente</small>
+              </div>
+
+              <!-- Motivo de Consulta -->
+              <div class="col-12">
+                <label for="motivo" class="form-label fw-semibold">
+                  <i class="bi bi-chat-left-text"></i> Motivo de la Consulta
+                </label>
+                <textarea id="motivo" class="form-control" rows="3" placeholder="Describa brevemente el motivo de la consulta..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex gap-2 justify-content-end flex-wrap">
+              <button type="button" id="btnCheckDisponibilidad" class="btn btn-outline-primary">
+                <i class="bi bi-search"></i> Verificar Disponibilidad
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">
+                <i class="bi bi-x-circle"></i> Limpiar Formulario
+              </button>
+              <button type="button" id="btnAgendar" class="btn btn-primary">
+                <i class="bi bi-calendar-check"></i> Agendar Cita
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Área de Alertas -->
+        <div id="alerts" class="mt-3"></div>
+      </div>
+
+      <!-- COLUMNA DERECHA: Previsualización y Lista -->
+      <div class="col-lg-4">
+        <!-- Card de Previsualización -->
+        <div class="card shadow-sm mb-4 border-primary">
+          <div class="card-header bg-primary text-white">
+            <h6 class="mb-0"><i class="bi bi-eye"></i> Previsualización de Cita</h6>
+          </div>
+          <div class="card-body">
+            <div class="mb-2">
+              <small class="text-muted d-block">Paciente</small>
+              <strong id="pvNombre" class="text-primary">—</strong>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted d-block">NSS</small>
+              <strong id="pvNss">—</strong>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted d-block">Especialidad</small>
+              <strong id="pvEspecialidad">—</strong>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted d-block">Médico</small>
+              <strong id="pvMedico">—</strong>
+            </div>
+            <div class="mb-2">
+              <small class="text-muted d-block">Fecha y Hora</small>
+              <strong id="pvFechaHora" class="text-success">—</strong>
+            </div>
+            <div class="mb-0">
+              <small class="text-muted d-block">Consultorio</small>
+              <strong id="pvConsultorio">—</strong>
+            </div>
+          </div>
+          <div class="card-footer bg-light">
+            <small class="text-muted">
+              <i class="bi bi-info-circle"></i> Verifique la información antes de agendar
+            </small>
+          </div>
+        </div>
+
+        <!-- Card de Disponibilidad -->
+        <div class="card shadow-sm mb-4 border-success d-none" id="cardDisponibilidad">
+          <div class="card-header bg-success text-white">
+            <h6 class="mb-0"><i class="bi bi-check-circle"></i> Estado de Disponibilidad</h6>
+          </div>
+          <div class="card-body text-center">
+            <div id="disponibilidadContent">
+              <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+              <p class="mt-2">Verificando disponibilidad...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card de Citas Agendadas -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h6 class="mb-0"><i class="bi bi-list-check"></i> Citas Agendadas Hoy</h6>
+            <span class="badge bg-white text-info" id="contadorCitas">0</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table id="tablaCitasAgendadas" class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="small">Paciente</th>
+                    <th class="small">Hora</th>
+                    <th class="small text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="3" class="text-center text-muted py-3">
+                      <i class="bi bi-inbox"></i><br>
+                      <small>No hay citas agendadas</small>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-light">
+            <small class="text-muted">
+              <i class="bi bi-info-circle"></i> Citas guardadas en la sesión actual
+            </small>
+          </div>
+        </div>
+
+        <!-- Card de Instrucciones -->
+        <div class="card shadow-sm mt-4 border-warning">
+          <div class="card-header bg-warning">
+            <h6 class="mb-0"><i class="bi bi-lightbulb"></i> Instrucciones</h6>
+          </div>
+          <div class="card-body">
+            <ol class="small mb-0 ps-3">
+              <li class="mb-2">Complete los datos del paciente</li>
+              <li class="mb-2">Seleccione la especialidad médica</li>
+              <li class="mb-2">Elija el médico disponible</li>
+              <li class="mb-2">Verifique la disponibilidad</li>
+              <li>Confirme y agende la cita</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Base de datos de médicos por especialidad
+    const medicosPorEspecialidad = {
+      medicina_interna: [
+        {id: 1, nombre: 'Dr. Carlos Ramírez', consultorio: '201'},
+        {id: 2, nombre: 'Dra. María González', consultorio: '202'},
+        {id: 3, nombre: 'Dr. Roberto Silva', consultorio: '203'}
+      ],
+      cirugia_general: [
+        {id: 4, nombre: 'Dr. Jorge Martínez', consultorio: '301'},
+        {id: 5, nombre: 'Dra. Ana López', consultorio: '302'}
+      ],
+      pediatria: [
+        {id: 6, nombre: 'Dra. Laura Hernández', consultorio: '101'},
+        {id: 7, nombre: 'Dr. Miguel Torres', consultorio: '102'}
+      ],
+      obstetricia: [
+        {id: 8, nombre: 'Dra. Patricia Díaz', consultorio: '401'},
+        {id: 9, nombre: 'Dra. Carmen Ruiz', consultorio: '402'}
+      ],
+      traumatologia: [
+        {id: 10, nombre: 'Dr. Fernando Sánchez', consultorio: '501'},
+        {id: 11, nombre: 'Dr. Luis Morales', consultorio: '502'}
+      ]
+    };
+
+    let citasAgendadas = [];
+
+    // Actualizar médicos según especialidad
+    document.getElementById('especialidad').addEventListener('change', function() {
+      const especialidad = this.value;
+      const selectMedico = document.getElementById('medico');
+      const inputConsultorio = document.getElementById('consultorio');
+      
+      selectMedico.innerHTML = '<option value="">Seleccione un médico</option>';
+      inputConsultorio.value = '';
+      
+      if (especialidad && medicosPorEspecialidad[especialidad]) {
+        selectMedico.disabled = false;
+        medicosPorEspecialidad[especialidad].forEach(medico => {
+          const option = document.createElement('option');
+          option.value = medico.id;
+          option.textContent = medico.nombre;
+          option.dataset.consultorio = medico.consultorio;
+          selectMedico.appendChild(option);
+        });
+      } else {
+        selectMedico.disabled = true;
+      }
+      
+      actualizarPrevisualizacion();
+    });
+
+    // Actualizar consultorio al seleccionar médico
+    document.getElementById('medico').addEventListener('change', function() {
+      const selectedOption = this.options[this.selectedIndex];
+      const consultorio = selectedOption.dataset.consultorio || '';
+      document.getElementById('consultorio').value = consultorio;
+      actualizarPrevisualizacion();
+    });
+
+    // Actualizar previsualización en tiempo real
+    ['pacienteNombre', 'nss', 'especialidad', 'medico', 'fecha', 'hora', 'consultorio'].forEach(id => {
+      document.getElementById(id).addEventListener('input', actualizarPrevisualizacion);
+      document.getElementById(id).addEventListener('change', actualizarPrevisualizacion);
+    });
+
+    function actualizarPrevisualizacion() {
+      const nombre = document.getElementById('pacienteNombre').value || '—';
+      const nss = document.getElementById('nss').value || '—';
+      const especialidadSelect = document.getElementById('especialidad');
+      const especialidad = especialidadSelect.options[especialidadSelect.selectedIndex].text || '—';
+      const medicoSelect = document.getElementById('medico');
+      const medico = medicoSelect.options[medicoSelect.selectedIndex].text || '—';
+      const fecha = document.getElementById('fecha').value || '';
+      const hora = document.getElementById('hora').value || '';
+      const consultorio = document.getElementById('consultorio').value || '—';
+      
+      document.getElementById('pvNombre').textContent = nombre;
+      document.getElementById('pvNss').textContent = nss;
+      document.getElementById('pvEspecialidad').textContent = especialidad === 'Seleccione una especialidad' ? '—' : especialidad;
+      document.getElementById('pvMedico').textContent = medico === 'Seleccione un médico' || medico === 'Primero seleccione especialidad' ? '—' : medico;
+      document.getElementById('pvFechaHora').textContent = fecha && hora ? `${fecha} a las ${hora}` : '—';
+      document.getElementById('pvConsultorio').textContent = consultorio;
+    }
+
+    // Verificar disponibilidad
+    document.getElementById('btnCheckDisponibilidad').addEventListener('click', function() {
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const medico = document.getElementById('medico').value;
+      
+      if (!fecha || !hora || !medico) {
+        mostrarAlerta('Por favor complete fecha, hora y médico antes de verificar disponibilidad', 'warning');
+        return;
+      }
+      
+      const card = document.getElementById('cardDisponibilidad');
+      card.classList.remove('d-none');
+      
+      const content = document.getElementById('disponibilidadContent');
+      content.innerHTML = '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div><p class="mt-2">Verificando...</p>';
+      
+      setTimeout(() => {
+        const disponible = Math.random() > 0.3;
+        if (disponible) {
+          content.innerHTML = '<i class="bi bi-check-circle-fill fs-1 text-success"></i><p class="mt-2 fw-bold text-success">Horario Disponible</p><small class="text-muted">Puede proceder a agendar</small>';
+        } else {
+          content.innerHTML = '<i class="bi bi-x-circle-fill fs-1 text-danger"></i><p class="mt-2 fw-bold text-danger">Horario No Disponible</p><small class="text-muted">Seleccione otra hora</small>';
+        }
+      }, 1500);
+    });
+
+    // Agendar cita
+    document.getElementById('btnAgendar').addEventListener('click', function() {
+      const form = document.getElementById('citaForm');
+      
+      if (!validarFormulario()) {
+        mostrarAlerta('Por favor complete todos los campos obligatorios', 'danger');
+        return;
+      }
+      
+      const cita = {
+        id: Date.now(),
+        paciente: document.getElementById('pacienteNombre').value,
+        nss: document.getElementById('nss').value,
+        especialidad: document.getElementById('especialidad').options[document.getElementById('especialidad').selectedIndex].text,
+        medico: document.getElementById('medico').options[document.getElementById('medico').selectedIndex].text,
+        fecha: document.getElementById('fecha').value,
+        hora: document.getElementById('hora').value,
+        consultorio: document.getElementById('consultorio').value,
+        motivo: document.getElementById('motivo').value
+      };
+      
+      citasAgendadas.push(cita);
+      actualizarTablaCitas();
+      mostrarAlerta('¡Cita agendada exitosamente!', 'success');
+      limpiarFormulario();
+    });
+
+    function validarFormulario() {
+      const nombre = document.getElementById('pacienteNombre').value.trim();
+      const especialidad = document.getElementById('especialidad').value;
+      const medico = document.getElementById('medico').value;
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      
+      return nombre && especialidad && medico && fecha && hora;
+    }
+
+    function actualizarTablaCitas() {
+      const tbody = document.querySelector('#tablaCitasAgendadas tbody');
+      tbody.innerHTML = '';
+      
+      if (citasAgendadas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3"><i class="bi bi-inbox"></i><br><small>No hay citas agendadas</small></td></tr>';
+      } else {
+        citasAgendadas.forEach(cita => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="small">${cita.paciente}</td>
+            <td class="small">${cita.hora}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-danger" onclick="eliminarCita(${cita.id})">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+      
+      document.getElementById('contadorCitas').textContent = citasAgendadas.length;
+    }
+
+    function eliminarCita(id) {
+      if (confirm('¿Está seguro de eliminar esta cita?')) {
+        citasAgendadas = citasAgendadas.filter(c => c.id !== id);
+        actualizarTablaCitas();
+        mostrarAlerta('Cita eliminada correctamente', 'info');
+      }
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('citaForm').reset();
+      document.getElementById('medico').disabled = true;
+      document.getElementById('consultorio').value = '';
+      document.getElementById('motivo').value = '';
+      document.getElementById('cardDisponibilidad').classList.add('d-none');
+      actualizarPrevisualizacion();
+    }
+
+    function mostrarAlerta(mensaje, tipo) {
+      const alertsDiv = document.getElementById('alerts');
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${tipo} alert-dismissible fade show`;
+      alert.innerHTML = `
+        ${mensaje}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      alertsDiv.innerHTML = '';
+      alertsDiv.appendChild(alert);
+      
+      setTimeout(() => alert.remove(), 5000);
+    }
+
+    // Establecer fecha mínima como hoy
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fecha').setAttribute('min', today);
+  </script>
+
+  <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+                  <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+
+</body>
+</html>

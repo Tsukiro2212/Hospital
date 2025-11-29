@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdmicion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RegistrarPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Registrar paciente
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntradasYSalidas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Entradas y salidas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="AsignarArea.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Asignar area
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="BuscarPaciente.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Buscar paciente
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center text-primary fw-bold mb-4">
+                <i class="fas fa-exchange-alt me-2"></i>Control de Entradas y Salidas
+            </h2>
+
+            <!-- Registrar Nueva Entrada/Salida -->
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Registrar Movimiento</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formMovimiento">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Número de Seguro Social <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="buscarPaciente" placeholder="223107252" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Tipo de Movimiento <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="tipoMovimiento" required>
+                                            <option value="">Seleccionar...</option>
+                                            <option value="entrada">Entrada / Ingreso</option>
+                                            <option value="salida">Salida / Alta</option>
+                                            <option value="traslado">Traslado de Área</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Fecha <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Hora <span class="text-danger">*</span></label>
+                                        <input type="time" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-semibold">Observaciones</label>
+                                        <input type="text" class="form-control" placeholder="Detalles adicionales del movimiento">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Registrar Movimiento
+                                        </button>
+                                        <button type="reset" class="btn btn-secondary">
+                                            <i class="fas fa-times me-2"></i>Cancelar
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Pacientes Hospitalizados -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-bed me-2"></i>Pacientes Actualmente Hospitalizados</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre Completo</th>
+                                    <th>Número de Seguro</th>
+                                    <th>Área</th>
+                                    <th>Fecha de Entrada</th>
+                                    <th>Hora de Entrada</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Alejandro Luna Espejel</td>
+                                    <td>223107252</td>
+                                    <td>MED</td>
+                                    <td>05/11/2025</td>
+                                    <td>08:30 AM</td>
+                                    <td>Estable</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#modalDetalle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>María Fernández Rojas</td>
+                                    <td>223107253</td>
+                                    <td>PED</td>
+                                    <td>04/11/2025</td>
+                                    <td>14:15 PM</td>
+                                    <td>Estable</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>José Ramírez Castillo</td>
+                                    <td>223107256</td>
+                                    <td>UCI</td>
+                                    <td>05/11/2025</td>
+                                    <td>10:00 AM</td>
+                                    <td>Crítico</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Lucía Torres Moreno</td>
+                                    <td>223107255</td>
+                                    <td>OBS</td>
+                                    <td>03/11/2025</td>
+                                    <td>07:45 AM</td>
+                                    <td>En Observación</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historial Reciente -->
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Últimas Salidas (Altas Hospitalarias)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>N° Seguro</th>
+                                    <th>Área</th>
+                                    <th>Fecha Salida</th>
+                                    <th>Hora Salida</th>
+                                    <th>Días de Estancia</th>
+                                    <th>Tipo de Alta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Roberto García Pérez</td>
+                                    <td>223107240</td>
+                                    <td>CIR</td>
+                                    <td>04/11/2025</td>
+                                    <td>16:30 PM</td>
+                                    <td>5 días</td>
+                                    <td>Alta Médica</td>
+                                </tr>
+                                <tr>
+                                    <td>Ana Martínez López</td>
+                                    <td>223107241</td>
+                                    <td>MED</td>
+                                    <td>04/11/2025</td>
+                                    <td>11:00 AM</td>
+                                    <td>3 días</td>
+                                    <td>Alta Médica</td>
+                                </tr>
+                                <tr>
+                                    <td>Pedro Sánchez Ruiz</td>
+                                    <td>223107242</td>
+                                    <td>TRAU</td>
+                                    <td>03/11/2025</td>
+                                    <td>09:15 AM</td>
+                                    <td>7 días</td>
+                                    <td>Alta por Mejoría</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Detalle -->
+    <div class="modal fade" id="modalDetalle" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-injured me-2"></i>Detalle de Estancia Hospitalaria</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary">Paciente: Alejandro Luna Espejel</h6>
+                    <p><strong>Número de Seguro:</strong> 223107252</p>
+                    
+                    <h6 class="text-primary mt-3">Historial de Movimientos</h6>
+                    <div class="timeline-item">
+                        <p class="mb-1"><strong>05/11/2025 - 08:30 AM</strong></p>
+                        <p class="mb-0">Ingreso a área de Medicina Interna (MED)</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+        
+        
+                <div class="col-md-10 col-12 text-center">
+          
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+  
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

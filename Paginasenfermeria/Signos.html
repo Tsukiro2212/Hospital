@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniEnefermeria.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Pacientes.html" class="nav-link fw-semibold px-3 text-primary">
+                                Pacientes
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Signos.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Signos Vitales
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Registro.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Registro Clinico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Material.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Material Medico
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <h2 class="mb-4"><i class="bi bi-activity"></i> Registro de Signos Vitales</h2>
+        
+        <div class="row">
+            <div class="col-md-5">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="bi bi-person-badge"></i> Seleccionar Paciente</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Buscar por Expediente o Nombre</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Expediente o nombre del paciente...">
+                                <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+                            </div>
+                        </div>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Información del Paciente</h6>
+                                <p class="mb-1"><strong>Expediente:</strong> PAC0001</p>
+                                <p class="mb-1"><strong>Nombre:</strong> Juan Carlos Pérez Rodríguez</p>
+                                <p class="mb-1"><strong>Edad:</strong> 45 años</p>
+                                <p class="mb-1"><strong>Habitación:</strong> 201-A</p>
+                                <p class="mb-0"><strong>Diagnóstico:</strong> Neumonía bacteriana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="bi bi-thermometer"></i> Registrar Signos Vitales</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-thermometer-half text-danger"></i> Temperatura (°C)</label>
+                                <input type="number" class="form-control" step="0.1" min="30" max="45" placeholder="Ej: 36.5" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><i class="bi bi-heart text-danger"></i> Presión Sistólica (mmHg)</label>
+                                    <input type="number" class="form-control" min="50" max="250" placeholder="Ej: 120" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><i class="bi bi-heart text-danger"></i> Presión Diastólica (mmHg)</label>
+                                    <input type="number" class="form-control" min="30" max="150" placeholder="Ej: 80" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-heart-pulse text-danger"></i> Frecuencia Cardíaca (lpm)</label>
+                                <input type="number" class="form-control" min="30" max="200" placeholder="Ej: 72" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-lungs text-info"></i> Frecuencia Respiratoria (rpm)</label>
+                                <input type="number" class="form-control" min="8" max="40" placeholder="Ej: 16" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-droplet text-primary"></i> Saturación de Oxígeno (%)</label>
+                                <input type="number" class="form-control" min="70" max="100" placeholder="Ej: 98" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-rulers text-secondary"></i> Peso (kg) - Opcional</label>
+                                <input type="number" class="form-control" step="0.1" min="1" max="300" placeholder="Ej: 75.5">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-arrows-vertical text-secondary"></i> Talla (cm) - Opcional</label>
+                                <input type="number" class="form-control" min="50" max="250" placeholder="Ej: 170">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><i class="bi bi-chat-text text-warning"></i> Observaciones</label>
+                                <textarea class="form-control" rows="3" placeholder="Observaciones adicionales..."></textarea>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-save"></i> Guardar Signos Vitales
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Limpiar Formulario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="bi bi-clock-history"></i> Historial de Signos Vitales</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped table-sm">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Fecha/Hora</th>
+                                        <th>Temp. (°C)</th>
+                                        <th>P.A. (mmHg)</th>
+                                        <th>FC (lpm)</th>
+                                        <th>FR (rpm)</th>
+                                        <th>SpO2 (%)</th>
+                                        <th>Enfermero(a)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>05/11/2025 11:00</td>
+                                        <td>37.2</td>
+                                        <td>120/80</td>
+                                        <td>72</td>
+                                        <td>16</td>
+                                        <td>98</td>
+                                        <td>G. Morales</td>
+                                    </tr>
+                                    <tr>
+                                        <td>05/11/2025 07:00</td>
+                                        <td>37.5</td>
+                                        <td>118/78</td>
+                                        <td>75</td>
+                                        <td>18</td>
+                                        <td>97</td>
+                                        <td>G. Morales</td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td>04/11/2025 23:00</td>
+                                        <td>38.1</td>
+                                        <td>125/85</td>
+                                        <td>82</td>
+                                        <td>20</td>
+                                        <td>96</td>
+                                        <td>R. Jiménez</td>
+                                    </tr>
+                                    <tr>
+                                        <td>04/11/2025 19:00</td>
+                                        <td>37.8</td>
+                                        <td>122/82</td>
+                                        <td>78</td>
+                                        <td>18</td>
+                                        <td>97</td>
+                                        <td>P. Castillo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>04/11/2025 15:00</td>
+                                        <td>37.3</td>
+                                        <td>120/80</td>
+                                        <td>74</td>
+                                        <td>17</td>
+                                        <td>98</td>
+                                        <td>P. Castillo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>04/11/2025 11:00</td>
+                                        <td>37.0</td>
+                                        <td>118/78</td>
+                                        <td>70</td>
+                                        <td>16</td>
+                                        <td>98</td>
+                                        <td>G. Morales</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-danger mb-4">
+                            <div class="card-header bg-danger text-white">
+                                <h6><i class="bi bi-thermometer-high"></i> Tendencia de Temperatura</h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Actual:</strong> 37.2°C</p>
+                                <p class="mb-1"><strong>Promedio 24hrs:</strong> 37.5°C</p>
+                                <p class="mb-0"><strong>Tendencia:</strong> <span class="badge bg-success">Descendente</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-danger mb-4">
+                            <div class="card-header bg-danger text-white">
+                                <h6><i class="bi bi-heart-pulse"></i> Tendencia de Presión Arterial</h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Actual:</strong> 120/80 mmHg</p>
+                                <p class="mb-1"><strong>Promedio 24hrs:</strong> 121/81 mmHg</p>
+                                <p class="mb-0"><strong>Tendencia:</strong> <span class="badge bg-success">Estable</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="bi bi-exclamation-triangle"></i> Alertas de Signos Vitales</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning">
+                            <i class="bi bi-thermometer-half"></i> <strong>Temperatura elevada</strong> registrada el 04/11/2025 a las 23:00hrs (38.1°C)
+                        </div>
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> Signos vitales actuales dentro de parámetros normales
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

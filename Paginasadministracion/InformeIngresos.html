@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Informe de ingresos</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+      
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdministracion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Informe.html" class="nav-link fw-semibold px-3 text-primary">
+                                   Informe de Gastos
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InformeIngresos.html" class="nav-link fw-semibold px-3 text-primary">
+                               Informe de Ingresos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="GestdeFacturas.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Gestión de Facturas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Auditoria.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Auditorías
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+        <!-- Título -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-success fw-bold">
+                    <i class="fas fa-chart-line me-2"></i>Informe de Ingresos
+                </h1>
+                <p class="text-muted">Reportes de cobros e ingresos hospitalarios</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtros de Búsqueda</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Periodo</label>
+                        <select class="form-select">
+                            <option selected>Seleccionar periodo</option>
+                            <option value="1">Hoy</option>
+                            <option value="2">Esta Semana</option>
+                            <option value="3">Este Mes</option>
+                            <option value="4">Últimos 3 Meses</option>
+                            <option value="5">Este Año</option>
+                            <option value="6">Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Fecha Inicio</label>
+                        <input type="date" class="form-control" value="2025-11-01">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Fecha Fin</label>
+                        <input type="date" class="form-control" value="2025-11-09">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Tipo de Ingreso</label>
+                        <select class="form-select">
+                            <option selected>Todos los tipos</option>
+                            <option value="1">Servicios de Alimentación</option>
+                            <option value="2">Presupuesto Hospital</option>
+                            <option value="3">Seguros Médicos</option>
+                            <option value="4">Convenios</option>
+                            <option value="5">Otros Ingresos</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-success me-2">
+                            <i class="fas fa-search me-2"></i>Generar Reporte
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de Ingresos -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card border-success shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-dollar-sign fa-3x text-success mb-3"></i>
+                        <h6 class="text-muted mb-2">Total Ingresos</h6>
+                        <h3 class="fw-bold text-success mb-0">$125,450.00</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-primary shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                        <h6 class="text-muted mb-2">Servicios Alimentación</h6>
+                        <h3 class="fw-bold text-primary mb-0">$42,800.00</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-info shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-hospital fa-3x text-info mb-3"></i>
+                        <h6 class="text-muted mb-2">Presupuesto Hospital</h6>
+                        <h3 class="fw-bold text-info mb-0">$55,000.00</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-warning shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                        <h6 class="text-muted mb-2">Seguros y Otros</h6>
+                        <h3 class="fw-bold text-warning mb-0">$27,650.00</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparativa Mensual -->
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Comparativa Mensual</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Noviembre 2025</span>
+                                <span class="text-success fw-bold">$125,450.00</span>
+                            </div>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                                    100%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Octubre 2025</span>
+                                <span class="text-primary fw-bold">$118,200.00</span>
+                            </div>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+                                    94%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Septiembre 2025</span>
+                                <span class="text-info fw-bold">$105,800.00</span>
+                            </div>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 84%" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100">
+                                    84%
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Agosto 2025</span>
+                                <span class="text-secondary fw-bold">$112,500.00</span>
+                            </div>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                    90%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribución por Tipo -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Distribución por Tipo</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-circle text-primary me-2"></i>
+                                    <span class="fw-bold">Servicios de Alimentación</span>
+                                    <br>
+                                    <small class="text-muted">34% del total</small>
+                                </div>
+                                <span class="badge bg-primary rounded-pill fs-6">$42,800.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-circle text-info me-2"></i>
+                                    <span class="fw-bold">Presupuesto Hospital</span>
+                                    <br>
+                                    <small class="text-muted">44% del total</small>
+                                </div>
+                                <span class="badge bg-info rounded-pill fs-6">$55,000.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-circle text-warning me-2"></i>
+                                    <span class="fw-bold">Seguros Médicos</span>
+                                    <br>
+                                    <small class="text-muted">15% del total</small>
+                                </div>
+                                <span class="badge bg-warning rounded-pill fs-6">$18,850.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-circle text-secondary me-2"></i>
+                                    <span class="fw-bold">Otros Ingresos</span>
+                                    <br>
+                                    <small class="text-muted">7% del total</small>
+                                </div>
+                                <span class="badge bg-secondary rounded-pill fs-6">$8,800.00</span>
+                            </li>
+                        </ul>
+                        <div class="mt-3 p-3 bg-light rounded">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold fs-5">Total General:</span>
+                                <span class="text-success fw-bold fs-4">$125,450.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla Detallada de Ingresos -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Detalle de Ingresos</h5>
+                <div>
+                    <button class="btn btn-light btn-sm me-2">
+                        <i class="fas fa-file-excel me-1"></i>Excel
+                    </button>
+                    <button class="btn btn-light btn-sm">
+                        <i class="fas fa-file-pdf me-1"></i>PDF
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Folio</th>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Tipo de Ingreso</th>
+                                <th>Origen</th>
+                                <th>Método Cobro</th>
+                                <th class="text-end">Monto</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">#ING-1145</td>
+                                <td>08/11/2025</td>
+                                <td>Servicio de comidas pacientes piso 3</td>
+                                <td><span class="badge bg-primary">Alimentación</span></td>
+                                <td>Hospital</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold text-success">$8,950.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1144</td>
+                                <td>08/11/2025</td>
+                                <td>Presupuesto mensual departamento</td>
+                                <td><span class="badge bg-info">Presupuesto</span></td>
+                                <td>Administración</td>
+                                <td>Depósito</td>
+                                <td class="text-end fw-bold text-success">$55,000.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1143</td>
+                                <td>07/11/2025</td>
+                                <td>Dietas especiales área oncología</td>
+                                <td><span class="badge bg-primary">Alimentación</span></td>
+                                <td>Oncología</td>
+                                <td>Efectivo</td>
+                                <td class="text-end fw-bold text-success">$12,450.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1142</td>
+                                <td>07/11/2025</td>
+                                <td>Cobro seguro médico pacientes</td>
+                                <td><span class="badge bg-warning">Seguros</span></td>
+                                <td>Aseguradora MX</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold text-success">$18,850.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1141</td>
+                                <td>06/11/2025</td>
+                                <td>Menús ejecutivos personal médico</td>
+                                <td><span class="badge bg-primary">Alimentación</span></td>
+                                <td>Personal</td>
+                                <td>Efectivo</td>
+                                <td class="text-end fw-bold text-success">$6,200.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1140</td>
+                                <td>05/11/2025</td>
+                                <td>Servicio catering evento médico</td>
+                                <td><span class="badge bg-secondary">Otros</span></td>
+                                <td>Eventos</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold text-success">$8,800.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1139</td>
+                                <td>04/11/2025</td>
+                                <td>Dietas pediatría</td>
+                                <td><span class="badge bg-primary">Alimentación</span></td>
+                                <td>Pediatría</td>
+                                <td>Crédito</td>
+                                <td class="text-end fw-bold text-warning">$7,500.00</td>
+                                <td class="text-center"><span class="badge bg-warning">Pendiente</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#ING-1138</td>
+                                <td>03/11/2025</td>
+                                <td>Servicio alimentación urgencias</td>
+                                <td><span class="badge bg-primary">Alimentación</span></td>
+                                <td>Urgencias</td>
+                                <td>Efectivo</td>
+                                <td class="text-end fw-bold text-success">$7,700.00</td>
+                                <td class="text-center"><span class="badge bg-success">Cobrado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="6" class="text-end fw-bold fs-5">TOTAL:</td>
+                                <td class="text-end fw-bold text-success fs-5">$125,450.00</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-light">
+                <nav aria-label="Navegación de páginas">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Estadísticas Adicionales -->
+        <div class="row g-4 mt-3">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm text-center p-3">
+                    <i class="fas fa-receipt fa-2x text-success mb-2"></i>
+                    <h6 class="text-muted mb-1">Total Cobros</h6>
+                    <h4 class="fw-bold mb-0 text-success">142</h4>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm text-center p-3">
+                    <i class="fas fa-check-circle fa-2x text-primary mb-2"></i>
+                    <h6 class="text-muted mb-1">Cobros Completados</h6>
+                    <h4 class="fw-bold mb-0 text-primary">138</h4>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm text-center p-3">
+                    <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                    <h6 class="text-muted mb-1">Cobros Pendientes</h6>
+                    <h4 class="fw-bold mb-0 text-warning">4</h4>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm text-center p-3">
+                    <i class="fas fa-percentage fa-2x text-info mb-2"></i>
+                    <h6 class="text-muted mb-1">Tasa de Cobro</h6>
+                    <h4 class="fw-bold mb-0 text-info">97.2%</h4>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-white py-3 mt-5" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+              <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+            </div>
+            
+            <div class="col-md-10 col-12 text-center">
+              <div class="d-flex justify-content-center gap-3 mb-2">
+                <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                  <i class="fab fa-facebook-f fa-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                  <i class="fab fa-instagram fa-lg"></i>
+                </a>
+                <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                  <i class="fab fa-tiktok fa-lg"></i>
+                </a>
+                <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                  <i class="fab fa-whatsapp fa-lg"></i>
+                </a>
+              </div>
+      
+              <div>
+                <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+              </div>
+            </div>
+          </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/popper.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+</body>
+</html>

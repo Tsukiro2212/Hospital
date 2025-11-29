@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniSistema.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Medicos.html" class="nav-link fw-semibold px-3 text-primary">
+                                Gestion de Medicos
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Enfermeros.html" class="nav-link fw-semibold px-3 text-primary">
+                                Gestion de Enfermeros
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Pacientes.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Gestion de Pacientes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="UsuariosRoles.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Usuarios y Roles
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Reportes.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Reportes del Sistema
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <h2 class="mb-4"><i class="bi bi-shield-lock"></i> Gestión de Usuarios y Roles</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#nuevoUsuarioModal">
+                    <i class="bi bi-person-plus"></i> Crear Nuevo Usuario
+                </button>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#gestionRolesModal">
+                    <i class="bi bi-gear"></i> Gestionar Roles
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Buscar usuario...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option selected>Filtrar por rol</option>
+                            <option>Administrador</option>
+                            <option>Médico</option>
+                            <option>Enfermero</option>
+                            <option>Recepción</option>
+                            <option>Farmacia</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option selected>Estado</option>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                            <option>Bloqueado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100"><i class="bi bi-search"></i> Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="bi bi-people"></i> Lista de Usuarios (245 registros)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Nombre Completo</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Último Acceso</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>USR001</td>
+                                <td>admin_principal</td>
+                                <td>Carlos Admin Sistema</td>
+                                <td>admin@hospital.com</td>
+                                <td><span class="badge bg-danger">Administrador</span></td>
+                                <td>05/11/2025 10:30</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                               
+                            </tr>
+                            <tr>
+                                <td>USR002</td>
+                                <td>dr_ramirez</td>
+                                <td>Dr. Carlos Ramírez López</td>
+                                <td>c.ramirez@hospital.com</td>
+                                <td><span class="badge bg-primary">Médico</span></td>
+                                <td>05/11/2025 09:15</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                            
+                            </tr>
+                            <tr>
+                                <td>USR003</td>
+                                <td>enf_morales</td>
+                                <td>Enf. Gabriela Morales Díaz</td>
+                                <td>g.morales@hospital.com</td>
+                                <td><span class="badge bg-info">Enfermero</span></td>
+                                <td>05/11/2025 08:45</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                               
+                            </tr>
+                            <tr>
+                                <td>USR004</td>
+                                <td>recep_lopez</td>
+                                <td>Ana López Martínez</td>
+                                <td>a.lopez@hospital.com</td>
+                                <td><span class="badge bg-secondary">Recepción</span></td>
+                                <td>05/11/2025 07:30</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                               
+                            </tr>
+                            <tr>
+                                <td>USR005</td>
+                                <td>farm_garcia</td>
+                                <td>Dr. García Farmacia</td>
+                                <td>garcia@hospital.com</td>
+                                <td><span class="badge bg-success">Farmacia</span></td>
+                                <td>04/11/2025 16:20</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                              
+                            </tr>
+                            <tr>
+                                <td>USR006</td>
+                                <td>dra_gonzalez</td>
+                                <td>Dra. María González Pérez</td>
+                                <td>m.gonzalez@hospital.com</td>
+                                <td><span class="badge bg-primary">Médico</span></td>
+                                <td>04/11/2025 14:10</td>
+                                <td><span class="badge bg-warning">Inactivo</span></td>
+                                
+                            </tr>
+                            <tr>
+                                <td>USR007</td>
+                                <td>enf_castillo</td>
+                                <td>Enf. Pedro Castillo Reyes</td>
+                                <td>p.castillo@hospital.com</td>
+                                <td><span class="badge bg-info">Enfermero</span></td>
+                                <td>03/11/2025 22:45</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                              
+                            </tr>
+                            <tr>
+                                <td>USR008</td>
+                                <td>admin_sistemas</td>
+                                <td>Roberto Sistemas TI</td>
+                                <td>sistemas@hospital.com</td>
+                                <td><span class="badge bg-danger">Administrador</span></td>
+                                <td>02/11/2025 11:00</td>
+                                <td><span class="badge bg-danger">Bloqueado</span></td>
+                               
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">...</a></li>
+                        <li class="page-item"><a class="page-link" href="#">13</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-shield-check"></i> Roles y Permisos del Sistema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card border-danger mb-3">
+                            <div class="card-header bg-danger text-white">
+                                <strong>Administrador</strong>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><i class="bi bi-check-circle text-success"></i> Acceso total al sistema</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Gestión de usuarios</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Configuración general</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Reportes completos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-primary mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <strong>Médico</strong>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><i class="bi bi-check-circle text-success"></i> Gestión de pacientes</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Historiales médicos</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Prescripción de medicamentos</li>
+                                    <li><i class="bi bi-x-circle text-danger"></i> Gestión de usuarios</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info mb-3">
+                            <div class="card-header bg-info text-white">
+                                <strong>Enfermero</strong>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li><i class="bi bi-check-circle text-success"></i> Consulta de pacientes</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Registro de signos vitales</li>
+                                    <li><i class="bi bi-check-circle text-success"></i> Aplicación de medicamentos</li>
+                                    <li><i class="bi bi-x-circle text-danger"></i> Prescripción médica</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nuevo Usuario -->
+    <div class="modal fade" id="nuevoUsuarioModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-person-plus"></i> Crear Nuevo Usuario</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre de Usuario</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Confirmar Contraseña</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Rol del Sistema</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar rol...</option>
+                                    <option>Administrador</option>
+                                    <option>Médico</option>
+                                    <option>Enfermero</option>
+                                    <option>Recepción</option>
+                                    <option>Farmacia</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Permisos Adicionales</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permisoReportes">
+                                <label class="form-check-label" for="permisoReportes">
+                                    Acceso a reportes
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permisoFarmacia">
+                                <label class="form-check-label" for="permisoFarmacia">
+                                    Acceso a farmacia
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="permisoHistorial">
+                                <label class="form-check-label" for="permisoHistorial">
+                                    Modificar historiales
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success">Crear Usuario</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Gestión de Roles -->
+    <div class="modal fade" id="gestionRolesModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-gear"></i> Gestión de Roles y Permisos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Permiso / Módulo</th>
+                                    <th>Administrador</th>
+                                    <th>Médico</th>
+                                    <th>Enfermero</th>
+                                    <th>Recepción</th>
+                                    <th>Farmacia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Gestión de Usuarios</strong></td>
+                                    <td><input class="form-check-input" type="checkbox" checked disabled></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gestión de Pacientes</strong></td>
+                                    <td><input class="form-check-input" type="checkbox" checked disabled></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Historiales Médicos</strong></td>
+                                    <td><input class="form-check-input" type="checkbox" checked disabled></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Módulo de Farmacia</strong></td>
+                                    <td><input class="form-check-input" type="checkbox" checked disabled></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reportes del Sistema</strong></td>
+                                    <td><input class="form-check-input" type="checkbox" checked disabled></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

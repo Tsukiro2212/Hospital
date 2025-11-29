@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Notas Médicas Diarias</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <header>
+       
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary">
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniMedico.html" class="nav-link fw-semibold px-3 text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="PacientesAsig.html" class="nav-link fw-semibold px-3 active text-primary">
+                                Pacientes Asignados
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="HistorialCli.html" class="nav-link fw-semibold px-3 text-primary">
+                                Historial Clínico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="NotMedicas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Notas Médicas Diarias
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RecetTrata.html" class="nav-link fw-semibold px-3 text-primary">
+                                Recetas / Tratamientos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ResulEstudios.html" class="nav-link fw-semibold px-3 text-primary">
+                                Resultados / Estudios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0"><i class="fas fa-notes-medical text-primary"></i> Notas Médicas Diarias</h2>
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalAyuda">
+                        <i class="fas fa-question-circle"></i> Ayuda
+                    </button>
+                </div>
+                <p class="text-muted mt-2">Registre la evolución diaria, signos vitales, tratamientos y observaciones de sus pacientes</p>
+            </div>
+        </div>
+
+        <!-- Selección de Paciente -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="bg-white p-4 rounded shadow-sm border border-primary">
+                    <h5 class="mb-3 text-primary"><i class="fas fa-user-injured"></i> Seleccionar Paciente</h5>
+                    <form method="GET" action="">
+                        <div class="row">
+                            <div class="col-md-10 mb-2">
+                                <select class="form-select form-select-lg" name="paciente" required>
+                                    <option value="">Seleccione un paciente...</option>
+                                    <option value="1" selected>María González Pérez - NSS: 12345678901 - Hab: 301-A</option>
+                                    <option value="2">Carlos Ramírez López - NSS: 98765432109 - Hab: 305-B</option>
+                                    <option value="3">Ana Martínez Torres - NSS: 45678912301 - Hab: UCI-102</option>
+                                    <option value="4">Roberto Sánchez Díaz - NSS: 78912345601 - Hab: 208-C</option>
+                                    <option value="5">Laura Fernández Cruz - NSS: 32145698701 - Hab: 412-A</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                    <i class="fas fa-sync-alt"></i> Cargar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="alert alert-info mt-3 mb-0" role="alert">
+                        <i class="fas fa-info-circle"></i> <strong>Paciente Actual:</strong> María González Pérez | <strong>Expediente:</strong> EXP-2025-001 | <strong>Habitación:</strong> 301-A
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Acción Rápida -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#modalNuevaNota">
+                        <i class="fas fa-plus-circle me-2"></i>Nueva Nota Médica
+                    </button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalSignosVitales">
+                        <i class="fas fa-heartbeat me-2"></i>Registrar Signos Vitales
+                    </button>
+                    <button class="btn btn-warning text-white" data-bs-toggle="modal" data-bs-target="#modalTratamientos">
+                        <i class="fas fa-pills me-2"></i>Ver Tratamientos Activos
+                    </button>
+                    <button class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalResumenPaciente">
+                        <i class="fas fa-file-medical me-2"></i>Resumen del Paciente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros de Búsqueda -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="bg-white p-3 rounded shadow-sm">
+                    <h5 class="mb-3"><i class="fas fa-filter"></i> Filtros de Búsqueda</h5>
+                    <form method="GET" action="">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label fw-bold">Desde:</label>
+                                <input type="date" class="form-control" name="fecha_desde" value="2025-11-01">
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label class="form-label fw-bold">Hasta:</label>
+                                <input type="date" class="form-control" name="fecha_hasta" value="2025-11-09">
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label fw-bold">Tipo de Nota:</label>
+                                <select class="form-select" name="tipo_nota">
+                                    <option value="" selected>Todas las notas</option>
+                                    <option value="evolucion">Solo Evoluciones</option>
+                                    <option value="ingreso">Solo Notas de Ingreso</option>
+                                    <option value="egreso">Solo Notas de Egreso</option>
+                                    <option value="interconsulta">Solo Interconsultas</option>
+                                    <option value="preoperatoria">Solo Pre-operatorias</option>
+                                    <option value="postoperatoria">Solo Post-operatorias</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <label class="form-label fw-bold">&nbsp;</label>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-search"></i> Filtrar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas Rápidas -->
+        <div class="row mb-4">
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card bg-primary text-white shadow">
+                    <div class="card-body text-center">
+                        <h3 class="mb-0"><i class="fas fa-file-medical-alt"></i> 12</h3>
+                        <p class="mb-0">Total de Notas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card bg-success text-white shadow">
+                    <div class="card-body text-center">
+                        <h3 class="mb-0"><i class="fas fa-chart-line"></i> 5</h3>
+                        <p class="mb-0">Notas de Evolución</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card bg-info text-white shadow">
+                    <div class="card-body text-center">
+                        <h3 class="mb-0"><i class="fas fa-stethoscope"></i> 3</h3>
+                        <p class="mb-0">Interconsultas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card bg-warning text-white shadow">
+                    <div class="card-body text-center">
+                        <h3 class="mb-0"><i class="fas fa-calendar-day"></i> 4</h3>
+                        <p class="mb-0">Días de Estancia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Notas Médicas -->
+        <div class="row">
+            <div class="col-12">
+                <h4 class="mb-3"><i class="fas fa-history"></i> Historial de Notas - María González Pérez</h4>
+                
+                <!-- Nota 1 - Más Reciente -->
+                <div class="card mb-3 shadow-sm border-start border-5 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Nota de Evolución</h5>
+                                <small><i class="far fa-calendar-alt"></i> 09 de Noviembre 2025 - 08:30 AM | <i class="fas fa-user-md"></i> Dr. Eduardo Gomez - Medicina Interna</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-light btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalVerNota1">
+                                    <i class="fas fa-eye"></i> Ver Completa
+                                </button>
+                                <button class="btn btn-warning btn-sm text-white mb-1" data-bs-toggle="modal" data-bs-target="#modalEditarNota1">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                                <button class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalImprimirNota1">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-bed"></i> Días de Estancia:</strong> <span class="badge bg-secondary">4 días</span></p>
+                                <p class="mb-0"><strong><i class="fas fa-diagnoses"></i> Diagnóstico:</strong> Diabetes Mellitus Tipo 2 descompensada</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-heartbeat"></i> Signos Vitales:</strong></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-info">TA: 130/80 mmHg</span>
+                                    <span class="badge bg-info">FC: 78 lpm</span>
+                                    <span class="badge bg-info">Temp: 36.5°C</span>
+                                    <span class="badge bg-info">Glucosa: 145 mg/dL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-2"><strong><i class="fas fa-notes-medical"></i> Resumen de Evolución:</strong></p>
+                        <p class="mb-0 text-muted">Paciente continúa con mejoría clínica importante. Glucosa dentro de metas terapéuticas (145 mg/dL). Tolerando adecuadamente vía oral. Sin datos de complicaciones agudas. Continúa con esquema de insulina y dieta de 1800 kcal...</p>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSignosDetalle1">
+                                <i class="fas fa-chart-line"></i> Ver Gráfica de Signos
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalPlanTerapeutico1">
+                                <i class="fas fa-tasks"></i> Ver Plan Terapéutico
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted"><i class="fas fa-check-circle text-success"></i> Nota firmada digitalmente | <i class="fas fa-lock"></i> ID: NM-2025-001</small>
+                    </div>
+                </div>
+
+                <!-- Nota 2 -->
+                <div class="card mb-3 shadow-sm border-start border-5 border-info">
+                    <div class="card-header bg-info text-white">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Nota de Evolución</h5>
+                                <small><i class="far fa-calendar-alt"></i> 08 de Noviembre 2025 - 07:00 AM | <i class="fas fa-user-md"></i> Dr. Gael Aguirre</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-light btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalVerNota2">
+                                    <i class="fas fa-eye"></i> Ver Completa
+                                </button>
+                                <button class="btn btn-warning btn-sm text-white mb-1">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                                <button class="btn btn-info btn-sm mb-1">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-bed"></i> Días de Estancia:</strong> <span class="badge bg-secondary">3 días</span></p>
+                                <p class="mb-0"><strong><i class="fas fa-diagnoses"></i> Diagnóstico:</strong> Diabetes Mellitus Tipo 2 descompensada</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-heartbeat"></i> Signos Vitales:</strong></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-info">TA: 135/82 mmHg</span>
+                                    <span class="badge bg-info">FC: 82 lpm</span>
+                                    <span class="badge bg-info">Temp: 36.7°C</span>
+                                    <span class="badge bg-info">Glucosa: 168 mg/dL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-0 text-muted"><strong>Resumen:</strong> Paciente presenta mejoría gradual. Continúa esquema de insulina NPH y Metformina. Glucosa en descenso progresivo. Sin complicaciones...</p>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted"><i class="fas fa-check-circle text-success"></i> Nota firmada digitalmente | <i class="fas fa-lock"></i> ID: NM-2025-002</small>
+                    </div>
+                </div>
+
+                <!-- Nota 3 - Interconsulta -->
+                <div class="card mb-3 shadow-sm border-start border-5 border-success">
+                    <div class="card-header bg-success text-white">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-0"><i class="fas fa-user-friends"></i> Nota de Interconsulta - Nutrición</h5>
+                                <small><i class="far fa-calendar-alt"></i> 07 de Noviembre 2025 - 02:00 PM | <i class="fas fa-user-md"></i> Lic. Patricia Morales - Nutrición</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-light btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalVerNota3">
+                                    <i class="fas fa-eye"></i> Ver Completa
+                                </button>
+                                <button class="btn btn-info btn-sm mb-1">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-weight"></i> IMC:</strong> <span class="badge bg-warning text-dark">28.5 (Sobrepeso)</span></p>
+                                <p class="mb-0"><strong><i class="fas fa-utensils"></i> Plan:</strong> Dieta de 1800 kcal</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-apple-alt"></i> Distribución:</strong></p>
+                                <p class="mb-0 small">50% Carbohidratos | 30% Proteínas | 20% Grasas</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-0 text-muted"><strong>Resumen:</strong> Se valora paciente para establecer plan nutricional individualizado. Se indica dieta hipocalórica e hiposódica con distribución adecuada de macronutrientes. Se proporcionó educación nutricional...</p>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalPlanNutricional">
+                                <i class="fas fa-apple-alt"></i> Ver Plan Nutricional Detallado
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted"><i class="fas fa-check-circle text-success"></i> Interconsulta completada | <i class="fas fa-lock"></i> ID: IC-2025-001</small>
+                    </div>
+                </div>
+
+                <!-- Nota 4 - Ingreso -->
+                <div class="card mb-3 shadow-sm border-start border-5 border-warning">
+                    <div class="card-header bg-warning">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-0"><i class="fas fa-hospital-user"></i> Nota de Ingreso Hospitalario</h5>
+                                <small><i class="far fa-calendar-alt"></i> 05 de Noviembre 2025 - 11:00 AM | <i class="fas fa-user-md"></i> Dr. Alberto Garrido</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-light btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalVerNota4">
+                                    <i class="fas fa-eye"></i> Ver Completa
+                                </button>
+                                <button class="btn btn-info btn-sm mb-1">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-ambulance"></i> Motivo de Ingreso:</strong> Crisis hiperglucémica</p>
+                                <p class="mb-0"><strong><i class="fas fa-diagnoses"></i> Diagnóstico Inicial:</strong> Diabetes descompensada</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong><i class="fas fa-heartbeat"></i> Signos al Ingreso:</strong></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-danger">TA: 140/85</span>
+                                    <span class="badge bg-danger">FC: 88 lpm</span>
+                                    <span class="badge bg-danger">Glucosa: 285 mg/dL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-0 text-muted"><strong>Plan Inicial:</strong> Ingreso a hospitalización en piso 3. Esquema de insulina rápida y NPH. Hidratación parenteral. Monitoreo de glucosa cada 4 horas. Laboratorios completos...</p>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalAntecedentes">
+                                <i class="fas fa-history"></i> Ver Antecedentes Completos
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <small class="text-muted"><i class="fas fa-check-circle text-success"></i> Nota de ingreso registrada | <i class="fas fa-lock"></i> ID: NI-2025-001</small>
+                    </div>
+                </div>
+
+           <!-- Signos Vitales -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 text-primary"><i class="fas fa-heartbeat"></i> Signos Vitales</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-tachometer-alt text-danger fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Presión Arterial</strong></p>
+                                        <h5 class="text-primary mb-0">130/80 mmHg</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-heart text-danger fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Frecuencia Cardíaca</strong></p>
+                                        <h5 class="text-primary mb-0">78 lpm</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-thermometer-half text-warning fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Temperatura</strong></p>
+                                        <h5 class="text-primary mb-0">36.5°C</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-lungs text-info fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Frecuencia Resp.</strong></p>
+                                        <h5 class="text-primary mb-0">16 rpm</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-wind text-primary fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Saturación O2</strong></p>
+                                        <h5 class="text-success mb-0">98%</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-tint text-danger fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Glucosa</strong></p>
+                                        <h5 class="text-primary mb-0">145 mg/dL</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-weight text-secondary fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Peso</strong></p>
+                                        <h5 class="text-primary mb-0">78 kg</h5>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <div class="border rounded p-2">
+                                        <i class="fas fa-ruler-vertical text-secondary fa-2x"></i>
+                                        <p class="mb-0 mt-2"><strong>Talla</strong></p>
+                                        <h5 class="text-primary mb-0">1.65 m</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Método SOAP -->
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 text-primary"><i class="fas fa-comment-medical"></i> Subjetivo</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-0">Paciente refiere sentirse mejor que días previos. Niega dolor, náusea o vómito. Apetito conservado. Tolerando bien la dieta indicada. Refiere buen control de glucosa durante el día. Sin síntomas de hipoglucemia. Sueño reparador. Deambula sin dificultad.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 text-primary"><i class="fas fa-stethoscope"></i> Objetivo - Exploración Física</h6>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Estado General:</strong> Paciente consciente, orientada en tiempo, espacio y persona. Hidratada, afebril. Buen estado de ánimo y cooperadora.</p>
+                            
+                            <p><strong>Cabeza y Cuello:</strong> Normocéfalo, sin datos patológicos. Cuello sin adenopatías, tiroides no palpable.</p>
+                            
+                            <p><strong>Cardiopulmonar:</strong> Ruidos cardíacos rítmicos sin soplos ni agregados. Campos pulmonares bien ventilados sin estertores ni sibilancias.</p>
+                            
+                            <p><strong>Abdomen:</strong> Blando, depresible, no doloroso a la palpación superficial ni profunda. Peristalsis presente y normal. No visceromegalias palpables.</p>
+                            
+                            <p class="mb-0"><strong>Extremidades:</strong> Sin edema, pulsos periféricos presentes y simétricos. Llenado capilar menor a 2 segundos. Fuerza muscular conservada.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 text-primary"><i class="fas fa-diagnoses"></i> Análisis - Diagnóstico</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-success mb-3" role="alert">
+                                <strong><i class="fas fa-check-circle"></i> Diagnóstico Principal:</strong> Diabetes Mellitus Tipo 2 en control
+                            </div>
+                            <p class="mb-0">Paciente muestra mejoría clínica importante en su cuarto día de hospitalización. Glucosa dentro de metas terapéuticas (meta: 100-150 mg/dL). Sin datos de complicaciones agudas (cetoacidosis o estado hiperosmolar). Tolerando adecuadamente esquema de insulina NPH y Metformina. Respuesta favorable a dieta de 1800 kcal. Sin signos de infección agregada. Hemodinamia estable.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0 text-primary"><i class="fas fa-tasks"></i> Plan - Manejo Terapéutico</h6>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-secondary">Tratamiento Farmacológico:</h6>
+                            <ol>
+                                <li><strong>Insulina NPH</strong> 20 UI cada 12 horas vía subcutánea (08:00 y 20:00 hrs)</li>
+                                <li><strong>Metformina</strong> 850 mg cada 12 horas vía oral con alimentos</li>
+                                <li><strong>Atorvastatina</strong> 20 mg cada 24 horas vía oral por la noche</li>
+                            </ol>
+
+                            <h6 class="text-secondary mt-3">Medidas Generales:</h6>
+                            <ol start="4">
+                                <li>Dieta de 1800 kcal con distribución adecuada de macronutrientes (50% CHO, 30% proteínas, 20% lípidos)</li>
+                                <li>Monitoreo de glucosa capilar cada 6 horas (06:00, 12:00, 18:00, 24:00 hrs)</li>
+                                <li>Deambulación asistida 3 veces al día</li>
+                            </ol>
+
+                            <h6 class="text-secondary mt-3">Estudios y Seguimiento:</h6>
+                            <ol start="7">
+                                <li>Laboratorios de control mañana 10/11/2025: Glucosa en ayuno, HbA1c, Química sanguínea completa</li>
+                                <li>Continuar educación diabetológica a paciente y familiar</li>
+                                <li>Valorar egreso hospitalario para el 11/11/2025 si continúa evolución favorable</li>
+                                <li>Cita de seguimiento en consulta externa de Medicina Interna en 7 días post-egreso</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                   
+
+                </div>
+                <div class="modal-footer">
+                  
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-file-pdf"></i> Descargar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Signos Vitales -->
+    <div class="modal fade" id="modalSignosVitales" tabindex="-1" aria-labelledby="modalSignosVitalesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalSignosVitalesLabel"><i class="fas fa-heartbeat"></i> Registrar Signos Vitales</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="guardar_signos.php">
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle"></i> <strong>Paciente:</strong> María González Pérez | <strong>Habitación:</strong> 301-A
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Fecha</label>
+                                <input type="date" class="form-control" name="fecha" value="2025-11-09" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Hora</label>
+                                <input type="time" class="form-control" name="hora" value="08:30" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-tachometer-alt text-danger"></i> Presión Arterial <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" name="presion" placeholder="120/80" required>
+                                <small class="text-muted">Formato: 120/80 mmHg</small>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-heart text-danger"></i> Frecuencia Cardíaca <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" name="fc" placeholder="75" required>
+                                <small class="text-muted">Latidos por minuto</small>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-thermometer-half text-warning"></i> Temperatura <span class="text-danger">*</span></label>
+                                <input type="number" step="0.1" class="form-control form-control-lg" name="temperatura" placeholder="36.5" required>
+                                <small class="text-muted">Grados Celsius</small>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-lungs text-info"></i> Frecuencia Respiratoria <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control form-control-lg" name="fr" placeholder="16" required>
+                                <small class="text-muted">Respiraciones por minuto</small>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-wind text-primary"></i> Saturación de O2</label>
+                                <input type="number" class="form-control form-control-lg" name="sato2" placeholder="98">
+                                <small class="text-muted">Porcentaje (%)</small>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label"><i class="fas fa-tint text-danger"></i> Glucosa Capilar</label>
+                                <input type="number" class="form-control form-control-lg" name="glucosa" placeholder="120">
+                                <small class="text-muted">mg/dL</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Observaciones</label>
+                            <textarea class="form-control" name="observaciones" rows="3" placeholder="Cualquier observación adicional sobre los signos vitales..."></textarea>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Signos Vitales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      
+
+    </main>
+<!-- Footer -->
+    <footer class="text-white py-3 mt-5" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+                
+                <div class="col-md-10 col-12 text-center">
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

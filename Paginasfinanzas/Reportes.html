@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniFinanzas.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Compras.html" class="nav-link fw-semibold px-3 text-primary">
+                                Compras
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Tramitacion.html" class="nav-link fw-semibold px-3 text-primary">
+                                Tramitacion de Pago
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Metodos.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Metodos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Reportes.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Reportes Finanzas
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     <div class="container-fluid mt-4">
+        <h2 class="mb-4"><i class="bi bi-graph-up"></i> Reportes Financieros</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-funnel"></i> Generar Reporte Personalizado</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Tipo de Reporte</label>
+                            <select class="form-select">
+                                <option selected>Ingresos por Periodo</option>
+                                <option>Ingresos por Área</option>
+                                <option>Métodos de Pago</option>
+                                <option>Facturas Emitidas</option>
+                                <option>Compras Realizadas</option>
+                                <option>Balance General</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Fecha Inicio</label>
+                            <input type="date" class="form-control" value="2025-10-01">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Fecha Fin</label>
+                            <input type="date" class="form-control" value="2025-11-05">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Área</label>
+                            <select class="form-select">
+                                <option selected>Todas</option>
+                                <option>Consulta Externa</option>
+                                <option>Hospitalización</option>
+                                <option>Urgencias</option>
+                                <option>Laboratorio</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1 mb-3">
+                            <label class="form-label">Formato</label>
+                            <select class="form-select">
+                                <option>PDF</option>
+                                <option>Excel</option>
+                                <option>CSV</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="button" class="btn btn-success w-100">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Generar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-cash-stack"></i> Ingresos del Mes</h5>
+                        <h2 class="card-text">$1,287,450.00</h2>
+                        <small>Noviembre 2025</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-cart"></i> Egresos del Mes</h5>
+                        <h2 class="card-text">$45,230.00</h2>
+                        <small>Compras y gastos</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-trophy"></i> Balance</h5>
+                        <h2 class="card-text">$1,242,220.00</h2>
+                        <small>Ingreso neto del mes</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-exclamation-triangle"></i> Pendientes</h5>
+                        <h2 class="card-text">$18,920.00</h2>
+                        <small>Por cobrar</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="bi bi-calendar-range"></i> Ingresos por Periodo (Últimos 6 meses)</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Mes</th>
+                                    <th>Ingresos</th>
+                                    <th>Egresos</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Noviembre 2025</td>
+                                    <td class="text-success">$1,287,450.00</td>
+                                    <td class="text-danger">$45,230.00</td>
+                                    <td><strong>$1,242,220.00</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Octubre 2025</td>
+                                    <td class="text-success">$1,456,320.00</td>
+                                    <td class="text-danger">$52,180.00</td>
+                                    <td><strong>$1,404,140.00</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Septiembre 2025</td>
+                                    <td class="text-success">$1,398,760.00</td>
+                                    <td class="text-danger">$48,950.00</td>
+                                    <td><strong>$1,349,810.00</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Agosto 2025</td>
+                                    <td class="text-success">$1,523,840.00</td>
+                                    <td class="text-danger">$61,420.00</td>
+                                    <td><strong>$1,462,420.00</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Julio 2025</td>
+                                    <td class="text-success">$1,412,590.00</td>
+                                    <td class="text-danger">$54,730.00</td>
+                                    <td><strong>$1,357,860.00</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Junio 2025</td>
+                                    <td class="text-success">$1,368,210.00</td>
+                                    <td class="text-danger">$47,890.00</td>
+                                    <td><strong>$1,320,320.00</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="bi bi-hospital"></i> Ingresos por Área (Noviembre 2025)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Consulta Externa</span>
+                                <span>$476,355.00 (37%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 37%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Hospitalización</span>
+                                <span>$386,235.00 (30%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Urgencias</span>
+                                <span>$257,490.00 (20%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Estudios y Laboratorio</span>
+                                <span>$167,370.00 (13%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 13%"></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <strong>Total:</strong>
+                            <strong class="text-primary">$1,287,450.00</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="bi bi-wallet2"></i> Detalle por Método de Pago (Noviembre 2025)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Método de Pago</th>
+                                        <th>Transacciones</th>
+                                        <th>Monto Total</th>
+                                        <th>Comisiones</th>
+                                        <th>Ingreso Neto</th>
+                                        <th>Porcentaje</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><i class="bi bi-cash text-success"></i> Efectivo</td>
+                                        <td>342</td>
+                                        <td>$512,340.00</td>
+                                        <td>$0.00</td>
+                                        <td><strong>$512,340.00</strong></td>
+                                        <td>
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar bg-success" style="width: 40%">40%</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="bi bi-credit-card text-primary"></i> Tarjeta</td>
+                                        <td>298</td>
+                                        <td>$487,650.00</td>
+                                        <td>$12,191.25</td>
+                                        <td><strong>$475,458.75</strong></td>
+                                        <td>
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar bg-primary" style="width: 38%">38%</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="bi bi-hospital text-info"></i> Seguro Médico</td>
+                                        <td>156</td>
+                                        <td>$287,460.00</td>
+                                        <td>$0.00</td>
+                                        <td><strong>$287,460.00</strong></td>
+                                        <td>
+                                            <div class="progress" style="width: 100px;">
+                                                <div class="progress-bar bg-info" style="width: 22%">22%</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-light">
+                                        <td><strong>TOTAL</strong></td>
+                                        <td><strong>796</strong></td>
+                                        <td><strong>$1,287,450.00</strong></td>
+                                        <td><strong>$12,191.25</strong></td>
+                                        <td><strong class="text-success">$1,275,258.75</strong></td>
+                                        <td><strong>100%</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="bi bi-cart"></i> Compras del Mes (Noviembre 2025)</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Cantidad</th>
+                                    <th>Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Medicamentos</td>
+                                    <td>12</td>
+                                    <td>$28,450.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Material de Curación</td>
+                                    <td>8</td>
+                                    <td>$8,340.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Equipo Médico</td>
+                                    <td>3</td>
+                                    <td>$7,220.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Insumos Generales</td>
+                                    <td>5</td>
+                                    <td>$1,220.00</td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td><strong>TOTAL</strong></td>
+                                    <td><strong>28</strong></td>
+                                    <td><strong>$45,230.00</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5><i class="bi bi-file-earmark-text"></i> Reportes Predefinidos</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-file-earmark-pdf text-danger"></i> Reporte Mensual Completo
+                                <span class="badge bg-primary float-end">PDF</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-file-earmark-excel text-success"></i> Ingresos Detallados por Área
+                                <span class="badge bg-success float-end">Excel</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-file-earmark-pdf text-danger"></i> Balance Financiero Trimestral
+                                <span class="badge bg-primary float-end">PDF</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-file-earmark-excel text-success"></i> Análisis de Pagos Pendientes
+                                <span class="badge bg-success float-end">Excel</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-file-earmark-pdf text-danger"></i> Reporte de Compras Anual
+                                <span class="badge bg-primary float-end">PDF</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <main class="container my-5">
+        <!-- Título -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-danger fw-bold">
+                    <i class="fas fa-chart-line me-2"></i>Informe de Gastos
+                </h1>
+                <p class="text-muted">Generar gastos </p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtros de Búsqueda</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Gasto</label>
+                        <select class="form-select">
+                            <option selected>Seleccionar Gasto</option>
+                            <option value="1">Alimentos</option>
+                            <option value="2">Insumo</option>
+                            <option value="3">Personal</option>
+                            <option value="4">Mantenimiento</option>
+                            <option value="5">Servicios</option>
+                            <option value="6">Equipamento</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Fecha</label>
+                        <input type="date" class="form-control" value="2025-11-01">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Concepto</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Proveedor</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Metodo de pago</label>
+                        <select class="form-select">
+                            <option selected>Selecciona Metodo de Pago</option>
+                            <option value="1">Efectivo</option>
+                            <option value="2">Credito</option>
+                            <option value="3">Deposito</option>
+                            <option value="4">Transferencia Electronica de fondos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Monto</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select class="form-select">
+                            <option selected>Estado del gasto</option>
+                            <option value="1">Pagado</option>
+                            <option value="2">Pendiente</option>
+                            <option value="3">Vencido</option>
+                            <option value="4">Cancelado</option>
+                        </select>
+                    </div>
+
+
+                    <div class="col-12">
+                        <button class="btn btn-danger me-2">
+                            <i class="fas fa-search me-2"></i>Generar Reporte
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Limpiar Filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla Detallada de Gastos -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Detalle de Gastos</h5>
+                <div>
+                    <button class="btn btn-light btn-sm me-2">
+                        <i class="fas fa-file-excel me-1"></i>Excel
+                    </button>
+                    <button class="btn btn-light btn-sm">
+                        <i class="fas fa-file-pdf me-1"></i>PDF
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Categoría</th>
+                                <th>Proveedor</th>
+                                <th>Método Pago</th>
+                                <th class="text-end">Monto</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>08/11/2025</td>
+                                <td>Compra de verduras y frutas</td>
+                                <td><span class="badge bg-warning">Alimentos</span></td>
+                                <td>Frutas y Verduras SA</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold">$8,450.00</td>
+                                <td class="text-center"><span class="badge bg-success">Pagado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>08/11/2025</td>
+                                <td>Productos de limpieza</td>
+                                <td><span class="badge bg-secondary">Insumos</span></td>
+                                <td>Limpieza Total</td>
+                                <td>Efectivo</td>
+                                <td class="text-end fw-bold">$3,200.00</td>
+                                <td class="text-center"><span class="badge bg-success">Pagado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>07/11/2025</td>
+                                <td>Pago quincena personal cocina</td>
+                                <td><span class="badge bg-info">Personal</span></td>
+                                <td>Nómina Interna</td>
+                                <td>Depósito</td>
+                                <td class="text-end fw-bold">$15,000.00</td>
+                                <td class="text-center"><span class="badge bg-secondary">Cancelado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>07/11/2025</td>
+                                <td>Carne y proteínas</td>
+                                <td><span class="badge bg-warning">Alimentos</span></td>
+                                <td>Carnes Premium</td>
+                                <td>Crédito</td>
+                                <td class="text-end fw-bold">$12,850.00</td>
+                                <td class="text-center"><span class="badge bg-warning">Pendiente</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>06/11/2025</td>
+                                <td>Mantenimiento equipo cocina</td>
+                                <td><span class="badge bg-secondary">Mantenimiento</span></td>
+                                <td>TecniCocina</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold">$5,670.00</td>
+                                <td class="text-center"><span class="badge bg-success">Pagado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>05/11/2025</td>
+                                <td>Lácteos y derivados</td>
+                                <td><span class="badge bg-warning">Alimentos</span></td>
+                                <td>Lácteos del Valle</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold">$6,200.00</td>
+                                <td class="text-center"><span class="badge bg-success">Pagado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>04/11/2025</td>
+                                <td>Servicios públicos</td>
+                                <td><span class="badge bg-secondary">Servicios</span></td>
+                                <td>CFE / Agua</td>
+                                <td>Transferencia</td>
+                                <td class="text-end fw-bold">$4,850.00</td>
+                                <td class="text-center"><span class="badge bg-success">Pagado</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>03/11/2025</td>
+                                <td>Utensilios de cocina</td>
+                                <td><span class="badge bg-secondary">Equipamiento</span></td>
+                                <td>Equipos Hoteleros</td>
+                                <td>Crédito</td>
+                                <td class="text-end fw-bold">$8,900.00</td>
+                                <td class="text-center"><span class="badge bg-danger">Vencido</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="5" class="text-end fw-bold fs-5">TOTAL:</td>
+                                <td class="text-end fw-bold text-danger fs-5">$65,120.00</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-light">
+                <nav aria-label="Navegación de páginas">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+    
+    
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

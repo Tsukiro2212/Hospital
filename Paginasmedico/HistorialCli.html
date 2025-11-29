@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Historial Clínico</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <header>
+      
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary">
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniMedico.html" class="nav-link fw-semibold px-3 text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="PacientesAsig.html" class="nav-link fw-semibold px-3 text-primary">
+                                Pacientes Asignados
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="HistorialCli.html" class="nav-link fw-semibold px-3 active text-primary">
+                                Historial Clínico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="NotMedicas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Notas Médicas Diarias
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RecetTrata.html" class="nav-link fw-semibold px-3 text-primary">
+                                Recetas / Tratamientos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ResulEstudios.html" class="nav-link fw-semibold px-3 text-primary">
+                                Resultados / Estudios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-3">Historial Clínico</h2>
+            </div>
+        </div>
+
+        <!-- Búsqueda de Paciente -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="bg-white p-4 rounded shadow-sm">
+                    <h5 class="mb-3">Buscar Expediente de Paciente</h5>
+                    <div class="row">
+                        <div class="col-md-8 mb-2">
+                            <input type="text" class="form-control" placeholder="Buscar por nombre, NSS o número de expediente...">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <button class="btn btn-primary w-100">Buscar Expediente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información del Paciente -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="bg-white p-4 rounded shadow-sm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-primary mb-3">Datos del Paciente</h4>
+                            <p class="mb-2"><strong>Nombre:</strong> María González Pérez</p>
+                            <p class="mb-2"><strong>Fecha de Nacimiento:</strong> 15/03/1980 (45 años)</p>
+                            <p class="mb-2"><strong>Género:</strong> Femenino</p>
+                            <p class="mb-2"><strong>NSS:</strong> 12345678901</p>
+                            <p class="mb-2"><strong>Tipo de Sangre:</strong> O+</p>
+                            <p class="mb-0"><strong>Número de Expediente:</strong> EXP-2025-001</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary mb-3">Información de Contacto</h4>
+                            <p class="mb-2"><strong>Teléfono:</strong> (555) 123-4567</p>
+                            <p class="mb-2"><strong>Dirección:</strong> Calle Principal #123, Col. Centro</p>
+                            <p class="mb-2"><strong>Ciudad:</strong> Ciudad López Mateos, México</p>
+                            <p class="mb-2"><strong>Contacto de Emergencia:</strong> Juan González (Esposo)</p>
+                            <p class="mb-0"><strong>Teléfono de Emergencia:</strong> (555) 987-6543</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestañas de Navegación -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <ul class="nav nav-tabs" id="historialTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="antecedentes-tab" data-bs-toggle="tab" data-bs-target="#antecedentes" type="button" role="tab">Antecedentes</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="consultas-tab" data-bs-toggle="tab" data-bs-target="#consultas" type="button" role="tab">Consultas</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="hospitalizaciones-tab" data-bs-toggle="tab" data-bs-target="#hospitalizaciones" type="button" role="tab">Hospitalizaciones</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="estudios-tab" data-bs-toggle="tab" data-bs-target="#estudios" type="button" role="tab">Estudios</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="medicamentos-tab" data-bs-toggle="tab" data-bs-target="#medicamentos" type="button" role="tab">Medicamentos</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contenido de Pestañas -->
+        <div class="row">
+            <div class="col-12">
+                <div class="tab-content bg-white p-4 rounded shadow-sm" id="historialTabContent">
+                    
+                    <!-- Antecedentes -->
+                    <div class="tab-pane fade show active" id="antecedentes" role="tabpanel">
+                        <h5 class="mb-4">Antecedentes Médicos</h5>
+                        
+                        <div class="mb-4">
+                            <h6 class="text-primary">Antecedentes Personales Patológicos</h6>
+                            <ul>
+                                <li>Diabetes Mellitus Tipo 2 diagnosticada hace 8 años</li>
+                                <li>Hipertensión Arterial diagnosticada hace 5 años</li>
+                                <li>Apendicectomía a los 25 años</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-primary">Antecedentes Familiares</h6>
+                            <ul>
+                                <li>Madre con Diabetes Mellitus Tipo 2</li>
+                                <li>Padre con Hipertensión Arterial</li>
+                                <li>Hermano con Obesidad</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6 class="text-primary">Alergias</h6>
+                            <ul>
+                                <li>Penicilina - Reacción cutánea severa</li>
+                                <li>Polen - Rinitis alérgica</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-0">
+                            <h6 class="text-primary">Hábitos</h6>
+                            <p class="mb-1"><strong>Tabaquismo:</strong> Negado</p>
+                            <p class="mb-1"><strong>Alcoholismo:</strong> Ocasional (social)</p>
+                            <p class="mb-0"><strong>Actividad Física:</strong> Sedentaria</p>
+                        </div>
+                    </div>
+
+                    <!-- Consultas -->
+                    <div class="tab-pane fade" id="consultas" role="tabpanel">
+                        <h5 class="mb-4">Historial de Consultas</h5>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Médico</th>
+                                        <th>Motivo</th>
+                                        <th>Diagnóstico</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>05/11/2025</td>
+                                        <td>Dr. Angel Aguirre</td>
+                                        <td>Control de Diabetes</td>
+                                        <td>Diabetes Mellitus Tipo 2 descompensada</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15/10/2025</td>
+                                        <td>Dr. Roberto Méndez</td>
+                                        <td>Consulta de seguimiento</td>
+                                        <td>Hipertensión Arterial controlada</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>01/09/2025</td>
+                                        <td>Dr. Jose Luis Rodriguez</td>
+                                        <td>Mareo y visión borrosa</td>
+                                        <td>Hiperglucemia</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10/08/2025</td>
+                                        <td>Dra. Carmen Silva</td>
+                                        <td>Chequeo general</td>
+                                        <td>Paciente estable</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Hospitalizaciones -->
+                    <div class="tab-pane fade" id="hospitalizaciones" role="tabpanel">
+                        <h5 class="mb-4">Historial de Hospitalizaciones</h5>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Fecha Ingreso</th>
+                                        <th>Fecha Alta</th>
+                                        <th>Motivo</th>
+                                        <th>Diagnóstico Final</th>
+                                        <th>Días</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>05/11/2025</td>
+                                        <td>En curso</td>
+                                        <td>Crisis hiperglucémica</td>
+                                        <td>Diabetes descompensada</td>
+                                        <td>4 días</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15/03/2024</td>
+                                        <td>20/03/2024</td>
+                                        <td>Cetoacidosis diabética</td>
+                                        <td>Cetoacidosis diabética resuelta</td>
+                                        <td>5 días</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>05/08/2020</td>
+                                        <td>08/08/2020</td>
+                                        <td>Hipertensión severa</td>
+                                        <td>Crisis hipertensiva controlada</td>
+                                        <td>3 días</td>
+                                        <td><button class="btn btn-sm btn-primary">Ver Detalles</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Estudios -->
+                    <div class="tab-pane fade" id="estudios" role="tabpanel">
+                        <h5 class="mb-4">Estudios y Laboratorios</h5>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Tipo de Estudio</th>
+                                        <th>Solicitado por</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>08/11/2025</td>
+                                        <td>Hemoglobina Glucosilada (HbA1c)</td>
+                                        <td>Dr. Alejandro Luna</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td><button class="btn btn-sm btn-info text-white">Ver Resultados</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>08/11/2025</td>
+                                        <td>Química Sanguínea</td>
+                                        <td>Dr. Alejandro Luna</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td><button class="btn btn-sm btn-info text-white">Ver Resultados</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>06/11/2025</td>
+                                        <td>Radiografía de Tórax</td>
+                                        <td>Dr. Alejandro Luna</td>
+                                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                        <td><button class="btn btn-sm btn-secondary" disabled>No disponible</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>15/10/2025</td>
+                                        <td>Electrocardiograma</td>
+                                        <td>Dr. Roberto Méndez</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td><button class="btn btn-sm btn-info text-white">Ver Resultados</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>01/09/2025</td>
+                                        <td>Glucosa en ayuno</td>
+                                        <td>Dr. Alejandro Luna</td>
+                                        <td><span class="badge bg-success">Completado</span></td>
+                                        <td><button class="btn btn-sm btn-info text-white">Ver Resultados</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Medicamentos -->
+                    <div class="tab-pane fade" id="medicamentos" role="tabpanel">
+                        <h5 class="mb-4">Medicamentos Actuales</h5>
+                        
+                        <div class="table-responsive mb-4">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Medicamento</th>
+                                        <th>Dosis</th>
+                                        <th>Frecuencia</th>
+                                        <th>Vía</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Metformina</td>
+                                        <td>850 mg</td>
+                                        <td>Cada 12 horas</td>
+                                        <td>Oral</td>
+                                        <td>05/11/2025</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Losartán</td>
+                                        <td>50 mg</td>
+                                        <td>Cada 24 horas</td>
+                                        <td>Oral</td>
+                                        <td>05/11/2025</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Insulina NPH</td>
+                                        <td>20 UI</td>
+                                        <td>Cada 12 horas</td>
+                                        <td>Subcutánea</td>
+                                        <td>06/11/2025</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Atorvastatina</td>
+                                        <td>20 mg</td>
+                                        <td>Cada 24 horas</td>
+                                        <td>Oral</td>
+                                        <td>05/11/2025</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h5 class="mb-3">Historial de Medicamentos</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Medicamento</th>
+                                        <th>Dosis</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Fecha Fin</th>
+                                        <th>Motivo de Suspensión</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Glibenclamida</td>
+                                        <td>5 mg</td>
+                                        <td>10/01/2024</td>
+                                        <td>04/11/2025</td>
+                                        <td>Cambio de tratamiento</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Enalapril</td>
+                                        <td>10 mg</td>
+                                        <td>15/06/2023</td>
+                                        <td>30/08/2024</td>
+                                        <td>Efectos adversos (tos seca)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalImprimir">Imprimir Expediente</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalPDF">Exportar PDF</button>
+                    <button type="button" class="btn btn-primary px-4 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAgregarNota">Agregar Nota</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: Agregar Nota -->
+  <div class="modal fade" id="modalAgregarNota" tabindex="-1" aria-labelledby="modalAgregarNotaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="modalAgregarNotaLabel">
+            <i class="bi bi-journal-plus"></i> Agregar Nota Médica
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="formNotaMedica">
+            <div class="mb-3">
+              <label for="tituloNota" class="form-label fw-semibold">Título de la Nota</label>
+              <input type="text" class="form-control" id="tituloNota" placeholder="Ej. Evolución del paciente">
+            </div>
+
+            <div class="mb-3">
+              <label for="contenidoNota" class="form-label fw-semibold">Contenido</label>
+              <textarea class="form-control" id="contenidoNota" rows="5" placeholder="Escriba la nota médica..."></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="fechaNota" class="form-label fw-semibold">Fecha</label>
+              <input type="date" class="form-control" id="fechaNota" value="2025-11-09">
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle"></i> Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" onclick="guardarNota()">
+            <i class="bi bi-save"></i> Guardar Nota
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Imprimir Expediente -->
+  <div class="modal fade" id="modalImprimir" tabindex="-1" aria-labelledby="modalImprimirLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-info text-white">
+          <h5 class="modal-title"><i class="bi bi-printer"></i> Imprimir Expediente</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>El expediente del paciente se enviará a la impresora predeterminada del sistema.</p>
+          <p class="text-muted small">Asegúrese de tener configurada una impresora conectada.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-circle"></i> Cancelar</button>
+          <button class="btn btn-info text-white" onclick="accionRealizada('Impresión')"><i class="bi bi-check2-circle"></i> Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Exportar PDF -->
+  <div class="modal fade" id="modalPDF" tabindex="-1" aria-labelledby="modalPDFLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-secondary text-white">
+          <h5 class="modal-title"><i class="bi bi-file-earmark-pdf"></i> Exportar a PDF</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>El expediente se exportará en formato PDF y se descargará automáticamente.</p>
+          <p class="text-muted small">Esta opción permite archivar o enviar el documento por correo institucional.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-circle"></i> Cancelar</button>
+          <button class="btn btn-dark" onclick="accionRealizada('PDF')"><i class="bi bi-check2-circle"></i> Exportar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Footer -->
+    <footer class="text-white py-3 mt-5" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+                
+                <div class="col-md-10 col-12 text-center">
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Pacientes Asignados</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <header>
+       
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary">
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniMedico.html" class="nav-link fw-semibold px-3 text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="PacientesAsig.html" class="nav-link fw-semibold px-3 active text-primary">
+                                Pacientes Asignados
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="HistorialCli.html" class="nav-link fw-semibold px-3 text-primary">
+                                Historial Clínico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="NotMedicas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Notas Médicas Diarias
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RecetTrata.html" class="nav-link fw-semibold px-3 text-primary">
+                                Recetas / Tratamientos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ResulEstudios.html" class="nav-link fw-semibold px-3 text-primary">
+                                Resultados / Estudios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-3">Pacientes Asignados</h2>
+            </div>
+        </div>
+
+        <!-- Barra de búsqueda y filtros -->
+        <div class="row mb-3">
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" placeholder="Buscar por nombre, NSS o ID...">
+            </div>
+            <div class="col-md-3 mb-2">
+                <select class="form-select">
+                    <option selected>Todos los estados</option>
+                    <option value="1">Estable</option>
+                    <option value="2">Observación</option>
+                    <option value="3">Crítico</option>
+                </select>
+            </div>
+            <div class="col-md-3 mb-2">
+                <select class="form-select">
+                    <option selected>Todas las áreas</option>
+                    <option value="1">Hospitalización</option>
+                    <option value="2">UCI</option>
+                    <option value="3">Urgencias</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabla de Pacientes -->
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-hover bg-white shadow-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre Completo</th>
+                                <th>Edad</th>
+                                <th>Género</th>
+                                <th>NSS</th>
+                                <th>Habitación</th>
+                                <th>Diagnóstico</th>
+                                <th>Estado</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">#001</td>
+                                <td>María González Pérez</td>
+                                <td>45</td>
+                                <td>F</td>
+                                <td>12345678901</td>
+                                <td>301-A</td>
+                                <td>Diabetes Mellitus Tipo 2</td>
+                                <td><span class="badge bg-success">Estable</span></td>
+                                <td>05/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#002</td>
+                                <td>Carlos Ramírez López</td>
+                                <td>62</td>
+                                <td>M</td>
+                                <td>98765432109</td>
+                                <td>305-B</td>
+                                <td>Hipertensión Arterial</td>
+                                <td><span class="badge bg-warning text-dark">Observación</span></td>
+                                <td>06/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#003</td>
+                                <td>Ana Martínez Torres</td>
+                                <td>38</td>
+                                <td>F</td>
+                                <td>45678912301</td>
+                                <td>UCI-102</td>
+                                <td>Neumonía Severa</td>
+                                <td><span class="badge bg-danger">Crítico</span></td>
+                                <td>08/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#004</td>
+                                <td>Roberto Sánchez Díaz</td>
+                                <td>55</td>
+                                <td>M</td>
+                                <td>78912345601</td>
+                                <td>208-C</td>
+                                <td>Postoperatorio Apendicitis</td>
+                                <td><span class="badge bg-success">Estable</span></td>
+                                <td>07/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#005</td>
+                                <td>Laura Fernández Cruz</td>
+                                <td>29</td>
+                                <td>F</td>
+                                <td>32145698701</td>
+                                <td>412-A</td>
+                                <td>Embarazo de Alto Riesgo</td>
+                                <td><span class="badge bg-warning text-dark">Observación</span></td>
+                                <td>04/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#006</td>
+                                <td>José Luis Hernández</td>
+                                <td>71</td>
+                                <td>M</td>
+                                <td>65432198701</td>
+                                <td>203-B</td>
+                                <td>Insuficiencia Cardíaca</td>
+                                <td><span class="badge bg-warning text-dark">Observación</span></td>
+                                <td>03/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#007</td>
+                                <td>Patricia Morales Ruiz</td>
+                                <td>34</td>
+                                <td>F</td>
+                                <td>87654321098</td>
+                                <td>310-A</td>
+                                <td>Apendicitis Aguda</td>
+                                <td><span class="badge bg-success">Estable</span></td>
+                                <td>08/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#008</td>
+                                <td>Miguel Ángel Torres</td>
+                                <td>48</td>
+                                <td>M</td>
+                                <td>21098765432</td>
+                                <td>405-C</td>
+                                <td>Fractura de Fémur</td>
+                                <td><span class="badge bg-success">Estable</span></td>
+                                <td>02/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#009</td>
+                                <td>Elena Jiménez Vargas</td>
+                                <td>56</td>
+                                <td>F</td>
+                                <td>54321098765</td>
+                                <td>UCI-105</td>
+                                <td>Infarto Agudo de Miocardio</td>
+                                <td><span class="badge bg-danger">Crítico</span></td>
+                                <td>09/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#010</td>
+                                <td>Fernando Castro Méndez</td>
+                                <td>41</td>
+                                <td>M</td>
+                                <td>09876543210</td>
+                                <td>215-A</td>
+                                <td>Gastritis Crónica</td>
+                                <td><span class="badge bg-success">Estable</span></td>
+                                <td>06/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#011</td>
+                                <td>Sofía Ramírez Ortiz</td>
+                                <td>27</td>
+                                <td>F</td>
+                                <td>13579246801</td>
+                                <td>508-B</td>
+                                <td>Parto Prematuro</td>
+                                <td><span class="badge bg-warning text-dark">Observación</span></td>
+                                <td>08/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">#012</td>
+                                <td>Jorge Alberto Gutiérrez</td>
+                                <td>69</td>
+                                <td>M</td>
+                                <td>24680135792</td>
+                                <td>302-C</td>
+                                <td>EPOC Reagudizado</td>
+                                <td><span class="badge bg-warning text-dark">Observación</span></td>
+                                <td>05/11/2025</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary">Ver</button>
+                                    <button class="btn btn-sm btn-info text-white">Historial</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+                
+                <div class="col-md-10 col-12 text-center">
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

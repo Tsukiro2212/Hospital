@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Entrega por Habitación</title>
+  <!--  icon -->
+  <link rel="icon" href="#" type="image/x-icon">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <!-- Google Fonts Roboto -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Your custom styles (optional) -->
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniComida.html" class="nav-link fw-semibold px-3 text-primary">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="MenuDiarios.html" class="nav-link fw-semibold px-3 text-primary">
+                                    Menús Diarios
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="DietaPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Dietas Pacientes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntregHab.html" class="nav-link  fw-semibold px-3 active text-primary" aria-current="page">
+                                Entrega por Habitación
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InventAlim.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Inventario de Alimentos
+                            </a>
+                        </li>
+
+                         <li class="nav-item">
+                            <a href="RepdeConsumo.html" class="nav-link  fw-semibold px-3 text-primary">
+                               Reportes de Consumo
+                            </a>
+                        </li>
+                     
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-5">
+        <!-- Título de la Página -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-5 text-primary fw-bold">
+                    <i class="fas fa-door-open me-3"></i>Entrega por Habitación
+                </h1>
+                <p class="lead text-secondary">Registra y controla la entrega de comidas a pacientes</p>
+                <hr class="border-primary border-2">
+            </div>
+        </div>
+
+        <!-- Botón Registrar Entrega -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <button type="button" class="btn btn-primary btn-lg shadow" data-bs-toggle="modal" data-bs-target="#modalRegistrarEntrega">
+                    <i class="fas fa-plus-circle me-2"></i>Registrar Nueva Entrega
+                </button>
+                <button type="button" class="btn btn-success btn-lg shadow ms-2" data-bs-toggle="modal" data-bs-target="#modalEntregaMasiva">
+                    <i class="fas fa-list-check me-2"></i>Entrega Masiva
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros de Búsqueda -->
+        <div class="row mb-4">
+            <div class="col-lg-10 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-filter me-2"></i>Filtros de Búsqueda
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="filtroFecha" class="form-label fw-semibold">Fecha:</label>
+                                <input type="date" class="form-control" id="filtroFecha">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroHabitacion" class="form-label fw-semibold">Habitación:</label>
+                                <input type="text" class="form-control" id="filtroHabitacion" placeholder="No. Habitación">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroTurno" class="form-label fw-semibold">Turno:</label>
+                                <select class="form-select" id="filtroTurno">
+                                    <option selected>Todos</option>
+                                    <option value="desayuno">Desayuno</option>
+                                    <option value="comida">Comida</option>
+                                    <option value="cena">Cena</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroEstatus" class="form-label fw-semibold">Estatus:</label>
+                                <select class="form-select" id="filtroEstatus">
+                                    <option selected>Todos</option>
+                                    <option value="entregado">Entregado</option>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="rechazado">Rechazado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-primary">
+                                    <i class="fas fa-search me-2"></i>Buscar
+                                </button>
+                                <button type="button" class="btn btn-secondary ms-2">
+                                    <i class="fas fa-redo me-2"></i>Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen del Día -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="text-primary mb-3 text-center">
+                    Resumen del Día - 05/11/2025
+                </h3>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="border border-primary rounded p-3 text-center bg-light">
+                    <h2 class="text-primary mb-0">45</h2>
+                    <p class="mb-0 fw-semibold">Total Entregas</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="border border-success rounded p-3 text-center bg-light">
+                    <h2 class="text-success mb-0">38</h2>
+                    <p class="mb-0 fw-semibold">Entregadas</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="border border-warning rounded p-3 text-center bg-light">
+                    <h2 class="text-warning mb-0">5</h2>
+                    <p class="mb-0 fw-semibold">Pendientes</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="border border-danger rounded p-3 text-center bg-light">
+                    <h2 class="text-danger mb-0">2</h2>
+                    <p class="mb-0 fw-semibold">Rechazadas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Entregas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="text-primary mb-3 text-center">
+                    Registro de Entregas
+                </h3>
+            </div>
+        </div>
+
+        <!-- Tabla de Entregas -->
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover shadow-sm">
+                        <thead class="table-primary">
+                            <tr>
+                                <th scope="col" class="text-center">Fecha/Hora</th>
+                                <th scope="col" class="text-center">Habitación</th>
+                                <th scope="col">Paciente</th>
+                                <th scope="col" class="text-center">Turno</th>
+                                <th scope="col">Tipo de Dieta</th>
+                                <th scope="col" class="text-center">Estatus</th>
+                                <th scope="col">Entregado Por</th>
+                                <th scope="col" class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>07:30 AM</small>
+                                </td>
+                                <td class="text-center"><strong>301</strong></td>
+                                <td>Juan Pérez García</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">Desayuno</span></td>
+                                <td>Diabética</td>
+                                <td class="text-center"><span class="badge bg-success">Entregado</span></td>
+                                <td>María González</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDetalleEntrega">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarEntrega">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>07:35 AM</small>
+                                </td>
+                                <td class="text-center"><strong>302</strong></td>
+                                <td>María López Sánchez</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">Desayuno</span></td>
+                                <td>Hiposódica</td>
+                                <td class="text-center"><span class="badge bg-success">Entregado</span></td>
+                                <td>María González</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDetalleEntrega">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarEntrega">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>07:40 AM</small>
+                                </td>
+                                <td class="text-center"><strong>303</strong></td>
+                                <td>Carlos Rodríguez Martínez</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">Desayuno</span></td>
+                                <td>Blanda</td>
+                                <td class="text-center"><span class="badge bg-warning">Pendiente</span></td>
+                                <td>-</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#modalConfirmarEntrega">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalRechazarEntrega">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>07:45 AM</small>
+                                </td>
+                                <td class="text-center"><strong>304</strong></td>
+                                <td>Ana Hernández Torres</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">Desayuno</span></td>
+                                <td>Líquida</td>
+                                <td class="text-center"><span class="badge bg-danger">Rechazado</span></td>
+                                <td>María González</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDetalleEntrega">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#modalReintentarEntrega">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>12:15 PM</small>
+                                </td>
+                                <td class="text-center"><strong>301</strong></td>
+                                <td>Juan Pérez García</td>
+                                <td class="text-center"><span class="badge bg-success">Comida</span></td>
+                                <td>Diabética</td>
+                                <td class="text-center"><span class="badge bg-success">Entregado</span></td>
+                                <td>Pedro Ramírez</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDetalleEntrega">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarEntrega">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">
+                                    <small>05/11/2025</small><br>
+                                    <small>12:20 PM</small>
+                                </td>
+                                <td class="text-center"><strong>305</strong></td>
+                                <td>Luis Gómez Ramírez</td>
+                                <td class="text-center"><span class="badge bg-success">Comida</span></td>
+                                <td>Hipolipídica</td>
+                                <td class="text-center"><span class="badge bg-warning">Pendiente</span></td>
+                                <td>-</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#modalConfirmarEntrega">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalRechazarEntrega">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <nav aria-label="Navegación de página">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Registrar Nueva Entrega -->
+    <div class="modal fade" id="modalRegistrarEntrega" tabindex="-1" aria-labelledby="modalRegistrarEntregaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalRegistrarEntregaLabel">
+                        <i class="fas fa-plus-circle me-2"></i>Registrar Nueva Entrega
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="fechaEntrega" class="form-label fw-semibold">Fecha de Entrega:</label>
+                                <input type="date" class="form-control" id="fechaEntrega" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="horaEntrega" class="form-label fw-semibold">Hora de Entrega:</label>
+                                <input type="time" class="form-control" id="horaEntrega" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="habitacionEntrega" class="form-label fw-semibold">Habitación:</label>
+                                <input type="text" class="form-control" id="habitacionEntrega" placeholder="No. Habitación" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="turnoEntrega" class="form-label fw-semibold">Turno/Comida:</label>
+                                <select class="form-select" id="turnoEntrega" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="desayuno">Desayuno</option>
+                                    <option value="colacion_matutina">Colación Matutina</option>
+                                    <option value="comida">Comida</option>
+                                    <option value="colacion_vespertina">Colación Vespertina</option>
+                                    <option value="cena">Cena</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombrePacienteEntrega" class="form-label fw-semibold">Nombre del Paciente:</label>
+                            <input type="text" class="form-control" id="nombrePacienteEntrega" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="tipoDietaEntrega" class="form-label fw-semibold">Tipo de Dieta:</label>
+                                <select class="form-select" id="tipoDietaEntrega" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="blanda">Blanda</option>
+                                    <option value="liquida">Líquida</option>
+                                    <option value="diabetica">Diabética</option>
+                                    <option value="hiposodica">Hiposódica</option>
+                                    <option value="hipolipidica">Hipolipídica</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="personalEntrega" class="form-label fw-semibold">Entregado Por:</label>
+                                <input type="text" class="form-control" id="personalEntrega" placeholder="Nombre del personal" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcionMenu" class="form-label fw-semibold">Descripción del Menú:</label>
+                            <textarea class="form-control" id="descripcionMenu" rows="3" placeholder="Describa los platillos entregados..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="observacionesEntrega" class="form-label fw-semibold">Observaciones:</label>
+                            <textarea class="form-control" id="observacionesEntrega" rows="2" placeholder="Notas adicionales..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Estatus de Entrega:</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="estatusEntrega" id="estatusEntregado" value="entregado" checked>
+                                <label class="form-check-label" for="estatusEntregado">
+                                    Entregado
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="estatusEntrega" id="estatusPendiente" value="pendiente">
+                                <label class="form-check-label" for="estatusPendiente">
+                                    Pendiente
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="estatusEntrega" id="estatusRechazado" value="rechazado">
+                                <label class="form-check-label" for="estatusRechazado">
+                                    Rechazado
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="motivoRechazoDiv" style="display:none;">
+                            <label for="motivoRechazo" class="form-label fw-semibold">Motivo de Rechazo:</label>
+                            <select class="form-select" id="motivoRechazo">
+                                <option value="">Seleccione...</option>
+                                <option value="paciente_ausente">Paciente Ausente</option>
+                                <option value="paciente_dormido">Paciente Dormido</option>
+                                <option value="procedimiento">En Procedimiento Médico</option>
+                                <option value="rechaza_alimento">Rechaza Alimento</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Guardar Registro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Entrega Masiva -->
+    <div class="modal fade" id="modalEntregaMasiva" tabindex="-1" aria-labelledby="modalEntregaMasivaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalEntregaMasivaLabel">
+                        <i class="fas fa-list-check me-2"></i>Entrega Masiva de Comidas
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="fechaEntregaMasiva" class="form-label fw-semibold">Fecha:</label>
+                            <input type="date" class="form-control" id="fechaEntregaMasiva">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="turnoEntregaMasiva" class="form-label fw-semibold">Turno:</label>
+                            <select class="form-select" id="turnoEntregaMasiva">
+                                <option value="">Seleccione...</option>
+                                <option value="desayuno">Desayuno</option>
+                                <option value="comida">Comida</option>
+                                <option value="cena">Cena</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="personalEntregaMasiva" class="form-label fw-semibold">Entregado Por:</label>
+                            <input type="text" class="form-control" id="personalEntregaMasiva" placeholder="Nombre del personal">
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="text-center">
+                                        <input class="form-check-input" type="checkbox" id="selectAll">
+                                    </th>
+                                    <th scope="col" class="text-center">Hab.</th>
+                                    <th scope="col">Paciente</th>
+                                    <th scope="col">Dieta</th>
+                                    <th scope="col">Menú</th>
+                                    <th scope="col" class="text-center">Estado</th>
+                                    <th scope="col">Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>301</strong></td>
+                                    <td>Juan Pérez García</td>
+                                    <td>Diabética</td>
+                                    <td><small>Desayuno diabético</small></td>
+                                    <td class="text-center">
+                                        <select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>302</strong></td>
+                                    <td>María López Sánchez</td>
+                                    <td>Hiposódica</td>
+                                    <td><small>Desayuno sin sal</small></td>
+                                    <td class="text-center"><select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>303</strong></td>
+                                    <td>Carlos Rodríguez Martínez</td>
+                                    <td>Blanda</td>
+                                    <td><small>Desayuno blando</small></td>
+                                    <td class="text-center">
+                                        <select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>304</strong></td>
+                                    <td>Ana Hernández Torres</td>
+                                    <td>Líquida</td>
+                                    <td><small>Desayuno líquido</small></td>
+                                    <td class="text-center">
+                                        <select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>305</strong></td>
+                                    <td>Luis Gómez Ramírez</td>
+                                    <td>Hipolipídica</td>
+                                    <td><small>Desayuno bajo en grasas</small></td>
+                                    <td class="text-center">
+                                        <select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <input class="form-check-input" type="checkbox" value="">
+                                    </td>
+                                    <td class="text-center"><strong>306</strong></td>
+                                    <td>Rosa Martínez Flores</td>
+                                    <td>Normal</td>
+                                    <td><small>Desayuno normal</small></td>
+                                    <td class="text-center">
+                                        <select class="form-select form-select-sm">
+                                            <option value="entregado">Entregado</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="rechazado">Rechazado</option>
+                                        </select>
+                                    </td>
+                                    <td><input type="text" class="form-control form-control-sm" placeholder="Observaciones"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-save me-2"></i>Guardar Todas las Entregas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Ver Detalle de Entrega -->
+<div class="modal fade" id="modalVerDetalleEntrega" tabindex="-1" aria-labelledby="modalVerDetalleEntregaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="modalVerDetalleEntregaLabel">
+                    <i class="fas fa-eye me-2"></i>Detalle de Entrega
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Información de Entrega</h6>
+                        <p class="mb-1"><strong>Fecha:</strong> 05/11/2025</p>
+                        <p class="mb-1"><strong>Hora:</strong> 07:30 AM</p>
+                        <p class="mb-1"><strong>Turno:</strong> Desayuno</p>
+                        <p class="mb-1"><strong>Estatus:</strong> <span class="badge bg-success">Entregado</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Datos del Paciente</h6>
+                        <p class="mb-1"><strong>Nombre:</strong> Juan Pérez García</p>
+                        <p class="mb-1"><strong>Habitación:</strong> 301</p>
+                        <p class="mb-1"><strong>Tipo de Dieta:</strong> Diabética</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h6 class="text-primary">Descripción del Menú</h6>
+                        <p class="mb-0">Avena integral, huevo cocido, pan integral, leche descremada sin azúcar, fruta (manzana)</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h6 class="text-primary">Personal Responsable</h6>
+                        <p class="mb-1"><strong>Entregado por:</strong> María González</p>
+                        <p class="mb-1"><strong>Firma de recepción:</strong> Sí</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="text-primary">Observaciones</h6>
+                        <p class="mb-0">Paciente recibió su alimento de buen agrado. Sin quejas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cerrar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="fas fa-print me-2"></i>Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Entrega -->
+<div class="modal fade" id="modalEditarEntrega" tabindex="-1" aria-labelledby="modalEditarEntregaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalEditarEntregaLabel">
+                    <i class="fas fa-edit me-2"></i>Editar Registro de Entrega
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="editFechaEntrega" class="form-label fw-semibold">Fecha de Entrega:</label>
+                            <input type="date" class="form-control" id="editFechaEntrega" value="2025-11-05">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editHoraEntrega" class="form-label fw-semibold">Hora de Entrega:</label>
+                            <input type="time" class="form-control" id="editHoraEntrega" value="07:30">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="editHabitacion" class="form-label fw-semibold">Habitación:</label>
+                            <input type="text" class="form-control" id="editHabitacion" value="301">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editTurno" class="form-label fw-semibold">Turno:</label>
+                            <select class="form-select" id="editTurno">
+                                <option value="desayuno" selected>Desayuno</option>
+                                <option value="comida">Comida</option>
+                                <option value="cena">Cena</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editNombrePaciente" class="form-label fw-semibold">Nombre del Paciente:</label>
+                        <input type="text" class="form-control" id="editNombrePaciente" value="Juan Pérez García">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="editTipoDieta" class="form-label fw-semibold">Tipo de Dieta:</label>
+                            <select class="form-select" id="editTipoDieta">
+                                <option value="normal">Normal</option>
+                                <option value="blanda">Blanda</option>
+                                <option value="liquida">Líquida</option>
+                                <option value="diabetica" selected>Diabética</option>
+                                <option value="hiposodica">Hiposódica</option>
+                                <option value="hipolipidica">Hipolipídica</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="editPersonal" class="form-label fw-semibold">Entregado Por:</label>
+                            <input type="text" class="form-control" id="editPersonal" value="María González">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editDescripcionMenu" class="form-label fw-semibold">Descripción del Menú:</label>
+                        <textarea class="form-control" id="editDescripcionMenu" rows="3">Avena integral, huevo cocido, pan integral, leche descremada sin azúcar, fruta (manzana)</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editObservaciones" class="form-label fw-semibold">Observaciones:</label>
+                        <textarea class="form-control" id="editObservaciones" rows="2">Paciente recibió su alimento de buen agrado. Sin quejas.</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Estatus de Entrega:</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editEstatus" id="editEstatusEntregado" value="entregado" checked>
+                            <label class="form-check-label" for="editEstatusEntregado">
+                                Entregado
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editEstatus" id="editEstatusPendiente" value="pendiente">
+                            <label class="form-check-label" for="editEstatusPendiente">
+                                Pendiente
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="editEstatus" id="editEstatusRechazado" value="rechazado">
+                            <label class="form-check-label" for="editEstatusRechazado">
+                                Rechazado
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmar Entrega -->
+<div class="modal fade" id="modalConfirmarEntrega" tabindex="-1" aria-labelledby="modalConfirmarEntregaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="modalConfirmarEntregaLabel">
+                    <i class="fas fa-check-circle me-2"></i>Confirmar Entrega
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Confirma que la comida fue entregada exitosamente?</p>
+                <div class="alert alert-info">
+                    <strong>Habitación:</strong> 303<br>
+                    <strong>Paciente:</strong> Carlos Rodríguez Martínez<br>
+                    <strong>Turno:</strong> Desayuno
+                </div>
+                <div class="mb-3">
+                    <label for="personalConfirmacion" class="form-label fw-semibold">Entregado Por:</label>
+                    <input type="text" class="form-control" id="personalConfirmacion" placeholder="Nombre del personal">
+                </div>
+                <div class="mb-3">
+                    <label for="observacionesConfirmacion" class="form-label fw-semibold">Observaciones:</label>
+                    <textarea class="form-control" id="observacionesConfirmacion" rows="2" placeholder="Notas adicionales..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-success">
+                    <i class="fas fa-check me-2"></i>Confirmar Entrega
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Rechazar Entrega -->
+<div class="modal fade" id="modalRechazarEntrega" tabindex="-1" aria-labelledby="modalRechazarEntregaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="modalRechazarEntregaLabel">
+                    <i class="fas fa-times-circle me-2"></i>Rechazar Entrega
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Indique el motivo por el cual no se pudo entregar la comida:</p>
+                <div class="alert alert-warning">
+                    <strong>Habitación:</strong> 303<br>
+                    <strong>Paciente:</strong> Carlos Rodríguez Martínez<br>
+                    <strong>Turno:</strong> Desayuno
+                </div>
+                <div class="mb-3">
+                    <label for="motivoRechazoEntrega" class="form-label fw-semibold">Motivo de Rechazo:</label>
+                    <select class="form-select" id="motivoRechazoEntrega" required>
+                        <option value="">Seleccione...</option>
+                        <option value="paciente_ausente">Paciente Ausente de Habitación</option>
+                        <option value="paciente_dormido">Paciente Dormido</option>
+                        <option value="procedimiento">En Procedimiento Médico</option>
+                        <option value="ayuno">Paciente en Ayuno</option>
+                        <option value="rechaza_alimento">Paciente Rechaza Alimento</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="detallesRechazo" class="form-label fw-semibold">Detalles Adicionales:</label>
+                    <textarea class="form-control" id="detallesRechazo" rows="3" placeholder="Describa la situación..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="personalRechazo" class="form-label fw-semibold">Registrado Por:</label>
+                    <input type="text" class="form-control" id="personalRechazo" placeholder="Nombre del personal">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-danger">
+                    <i class="fas fa-save me-2"></i>Registrar Rechazo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Reintentar Entrega -->
+<div class="modal fade" id="modalReintentarEntrega" tabindex="-1" aria-labelledby="modalReintentarEntregaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalReintentarEntregaLabel">
+                    <i class="fas fa-redo me-2"></i>Reintentar Entrega
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Desea registrar un nuevo intento de entrega?</p>
+                <div class="alert alert-info">
+                    <strong>Entrega anterior rechazada</strong><br>
+                    <strong>Habitación:</strong> 304<br>
+                    <strong>Paciente:</strong> Ana Hernández Torres<br>
+                    <strong>Motivo anterior:</strong> Paciente en procedimiento médico
+                </div>
+                <div class="mb-3">
+                    <label for="nuevaHoraEntrega" class="form-label fw-semibold">Nueva Hora de Entrega:</label>
+                    <input type="time" class="form-control" id="nuevaHoraEntrega">
+                </div>
+                <div class="mb-3">
+                    <label for="personalReintento" class="form-label fw-semibold">Entregado Por:</label>
+                    <input type="text" class="form-control" id="personalReintento" placeholder="Nombre del personal">
+                </div>
+                <div class="mb-3">
+                    <label for="observacionesReintento" class="form-label fw-semibold">Observaciones:</label>
+                    <textarea class="form-control" id="observacionesReintento" rows="2" placeholder="Notas del reintento..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-success">
+                    <i class="fas fa-check me-2"></i>Confirmar Reintento
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<!--fin contenido-->
+ <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

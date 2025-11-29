@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Pacientes Asignados</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <header>
+       
+
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary">
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniMedico.html" class="nav-link fw-semibold px-3 text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="PacientesAsig.html" class="nav-link fw-semibold px-3 active text-primary">
+                                Pacientes Asignados
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="HistorialCli.html" class="nav-link fw-semibold px-3 text-primary">
+                                Historial Clínico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="NotMedicas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Notas Médicas Diarias
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RecetTrata.html" class="nav-link fw-semibold px-3 text-primary">
+                                Recetas / Tratamientos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ResulEstudios.html" class="nav-link fw-semibold px-3 text-primary">
+                                Resultados / Estudios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-primary mb-4"><i class="fas fa-users"></i> Busqueda de Pacientes</h2>
+                
+                <!-- Búsqueda -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" placeholder="Buscar por Número de Seguro Social" id="buscarNSS">
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100"><i class="fas fa-search"></i> Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Pacientes -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>No. Seguro Social</th>
+                                        <th>Nombre Completo</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>001</td>
+                                        <td>124567890</td>
+                                        <td>Juan Pérez García</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalPaciente1">
+                                                <i class="fas fa-eye"></i> Ver Detalles
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>002</td>
+                                        <td>9876543210</td>
+                                        <td>María López Hernández</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalPaciente2">
+                                                <i class="fas fa-eye"></i> Ver Detalles
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>003</td>
+                                        <td>4567890123</td>
+                                        <td>Carlos Ramírez Sánchez</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info text-white" data-bs-toggle="modal" data-bs-target="#modalPaciente3">
+                                                <i class="fas fa-eye"></i> Ver Detalles
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Paciente 1 -->
+    <div class="modal fade" id="modalPaciente1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-circle"></i> Información del Paciente</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary">Datos Personales</h6>
+                    <p><strong>Nombre:</strong> Juan Pérez García</p>
+                    <p><strong>NSS:</strong> 12-3456-7890</p>
+                    <p><strong>Edad:</strong> 45 años</p>
+                    <p><strong>Diagnóstico:</strong> Hipertensión Arterial</p>
+                    <hr>
+                    <h6 class="text-primary">Última Consulta</h6>
+                    <p><strong>Fecha:</strong> 05/11/2025</p>
+                    <p><strong>Observaciones:</strong> Paciente estable, continuar con tratamiento.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Paciente 2 -->
+    <div class="modal fade" id="modalPaciente2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-circle"></i> Información del Paciente</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary">Datos Personales</h6>
+                    <p><strong>Nombre:</strong> María López Hernández</p>
+                    <p><strong>NSS:</strong> 98-7654-3210</p>
+                    <p><strong>Edad:</strong> 32 años</p>
+                    <p><strong>Diagnóstico:</strong> Diabetes Tipo 2</p>
+                    <hr>
+                    <h6 class="text-primary">Última Consulta</h6>
+                    <p><strong>Fecha:</strong> 07/11/2025</p>
+                    <p><strong>Observaciones:</strong> Control de glucosa adecuado.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Paciente 3 -->
+    <div class="modal fade" id="modalPaciente3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-circle"></i> Información del Paciente</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary">Datos Personales</h6>
+                    <p><strong>Nombre:</strong> Carlos Ramírez Sánchez</p>
+                    <p><strong>NSS:</strong> 45-6789-0123</p>
+                    <p><strong>Edad:</strong> 58 años</p>
+                    <p><strong>Diagnóstico:</strong> Artritis Reumatoide</p>
+                    <hr>
+                    <h6 class="text-primary">Última Consulta</h6>
+                    <p><strong>Fecha:</strong> 08/11/2025</p>
+                    <p><strong>Observaciones:</strong> Dolor controlado con medicamento.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+                
+                <div class="col-md-10 col-12 text-center">
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

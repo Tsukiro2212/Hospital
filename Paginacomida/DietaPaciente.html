@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Dietas Pacientes</title>
+  <!--  icon -->
+  <link rel="icon" href="#" type="image/x-icon">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <!-- Google Fonts Roboto -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Your custom styles (optional) -->
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniComida.html" class="nav-link fw-semibold px-3 text-primary">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="MenuDiarios.html" class="nav-link fw-semibold px-3 text-primary">
+                                    Menús Diarios
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="DietaPaciente.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Dietas Pacientes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntregHab.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Entrega por Habitación
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InventAlim.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Inventario de Alimentos
+                            </a>
+                        </li>
+
+                         <li class="nav-item">
+                            <a href="RepdeConsumo.html" class="nav-link  fw-semibold px-3 text-primary">
+                               Reportes de Consumo
+                            </a>
+                        </li>
+                     
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-5">
+        <!-- Título de la Página -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-5 text-primary fw-bold">
+                    <i class="fas fa-user-md me-3"></i>Dietas de Pacientes
+                </h1>
+                <p class="lead text-secondary">Consulta y asigna dietas según diagnóstico médico</p>
+                <hr class="border-primary border-2">
+            </div>
+        </div>
+
+        <!-- Botón para Asociar Dieta -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <button type="button" class="btn btn-primary btn-lg shadow" data-bs-toggle="modal" data-bs-target="#modalAsociarDieta">
+                    <i class="fas fa-plus-circle me-2"></i>Asociar Dieta a Paciente
+                </button>
+            </div>
+        </div>
+
+        <!-- Buscador de Pacientes -->
+        <div class="row mb-4">
+            <div class="col-lg-10 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-search me-2"></i>Buscar Paciente
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="buscarNombre" class="form-label fw-semibold">Nombre del Paciente:</label>
+                                <input type="text" class="form-control" id="buscarNombre" placeholder="Ingrese nombre">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="buscarExpediente" class="form-label fw-semibold">No. Expediente:</label>
+                                <input type="text" class="form-control" id="buscarExpediente" placeholder="Ingrese expediente">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="buscarHabitacion" class="form-label fw-semibold">Habitación:</label>
+                                <input type="text" class="form-control" id="buscarHabitacion" placeholder="No. Habitación">
+                            </div>
+                        </div>
+                        <div class="row mt-3 g-3">
+                            <div class="col-md-6">
+                                <label for="buscarTipoDieta" class="form-label fw-semibold">Tipo de Dieta:</label>
+                                <select class="form-select" id="buscarTipoDieta">
+                                    <option selected>Todas</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="blanda">Blanda</option>
+                                    <option value="liquida">Líquida</option>
+                                    <option value="diabetica">Diabética</option>
+                                    <option value="hiposodica">Hiposódica</option>
+                                    <option value="hipolipidica">Hipolipídica</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="buscarDiagnostico" class="form-label fw-semibold">Diagnóstico:</label>
+                                <input type="text" class="form-control" id="buscarDiagnostico" placeholder="Ingrese diagnóstico">
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-primary">
+                                    <i class="fas fa-search me-2"></i>Buscar
+                                </button>
+                                <button type="button" class="btn btn-secondary ms-2">
+                                    <i class="fas fa-redo me-2"></i>Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Pacientes con Dietas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="text-primary mb-3 text-center">
+                    Pacientes Registrados
+                </h3>
+            </div>
+        </div>
+
+        <!-- Tabla de Pacientes -->
+        <div class="row">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover shadow-sm">
+                        <thead class="table-primary">
+                            <tr>
+                                <th scope="col" class="text-center">Expediente</th>
+                                <th scope="col">Nombre del Paciente</th>
+                                <th scope="col" class="text-center">Habitación</th>
+                                <th scope="col">Diagnóstico</th>
+                                <th scope="col" class="text-center">Dieta Asignada</th>
+                                <th scope="col" class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center"><strong>12345</strong></td>
+                                <td>Juan Pérez García</td>
+                                <td class="text-center">301</td>
+                                <td>Diabetes Mellitus Tipo 2</td>
+                                <td class="text-center"><span class="badge bg-danger">Diabética</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><strong>12346</strong></td>
+                                <td>María López Sánchez</td>
+                                <td class="text-center">302</td>
+                                <td>Hipertensión Arterial</td>
+                                <td class="text-center"><span class="badge bg-warning text-dark">Hiposódica</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><strong>12347</strong></td>
+                                <td>Carlos Rodríguez Martínez</td>
+                                <td class="text-center">303</td>
+                                <td>Gastritis Aguda</td>
+                                <td class="text-center"><span class="badge bg-success">Blanda</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><strong>12348</strong></td>
+                                <td>Ana Hernández Torres</td>
+                                <td class="text-center">304</td>
+                                <td>Postoperatorio Cirugía Abdominal</td>
+                                <td class="text-center"><span class="badge bg-primary">Líquida</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><strong>12349</strong></td>
+                                <td>Luis Gómez Ramírez</td>
+                                <td class="text-center">305</td>
+                                <td>Dislipidemia</td>
+                                <td class="text-center"><span class="badge bg-secondary">Hipolipídica</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><strong>12350</strong></td>
+                                <td>Rosa Martínez Flores</td>
+                                <td class="text-center">306</td>
+                                <td>Fractura de Fémur</td>
+                                <td class="text-center"><span class="badge bg-info">Normal</span></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalVerDieta">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#modalModificarDieta">
+                                        <i class="fas fa-edit"></i> Modificar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <nav aria-label="Navegación de página">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Información sobre Dietas por Diagnóstico -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h4 class="text-primary mb-3 text-center">
+                    </i>Guía de Dietas por Diagnóstico
+                </h4>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th scope="col">Diagnóstico</th>
+                                <th scope="col">Dieta Recomendada</th>
+                                <th scope="col">Características Principales</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Diabetes Mellitus</strong></td>
+                                <td>Diabética</td>
+                                <td>Baja en azúcares simples, controlada en carbohidratos, alta en fibra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hipertensión Arterial</strong></td>
+                                <td>Hiposódica</td>
+                                <td>Baja en sodio (menos de 2g/día), evita alimentos procesados</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gastritis / Úlcera</strong></td>
+                                <td>Blanda</td>
+                                <td>Fácil digestión, evita irritantes, alimentos cocidos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Postoperatorio</strong></td>
+                                <td>Líquida</td>
+                                <td>Solo líquidos claros, fácil absorción</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dislipidemia</strong></td>
+                                <td>Hipolipídica</td>
+                                <td>Baja en grasas saturadas y colesterol</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sin restricciones</strong></td>
+                                <td>Normal</td>
+                                <td>Balanceada, todos los grupos alimenticios</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Asociar Dieta a Paciente -->
+    <div class="modal fade" id="modalAsociarDieta" tabindex="-1" aria-labelledby="modalAsociarDietaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalAsociarDietaLabel">
+                        <i class="fas fa-plus-circle me-2"></i>Asociar Dieta a Paciente
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="expedientePaciente" class="form-label fw-semibold">No. Expediente:</label>
+                                <input type="text" class="form-control" id="expedientePaciente" placeholder="Ingrese expediente" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nombrePaciente" class="form-label fw-semibold">Nombre del Paciente:</label>
+                                <input type="text" class="form-control" id="nombrePaciente" placeholder="Ingrese nombre completo" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="habitacionPaciente" class="form-label fw-semibold">Habitación:</label>
+                                <input type="text" class="form-control" id="habitacionPaciente" placeholder="No. Habitación" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edadPaciente" class="form-label fw-semibold">Edad:</label>
+                                <input type="number" class="form-control" id="edadPaciente" placeholder="Edad del paciente">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="diagnosticoPaciente" class="form-label fw-semibold">Diagnóstico Médico:</label>
+                            <input type="text" class="form-control" id="diagnosticoPaciente" placeholder="Ingrese diagnóstico" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="tipoDietaAsignar" class="form-label fw-semibold">Tipo de Dieta:</label>
+                                <select class="form-select" id="tipoDietaAsignar" required>
+                                    <option value="">Seleccione dieta...</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="blanda">Blanda</option>
+                                    <option value="liquida">Líquida</option>
+                                    <option value="diabetica">Diabética</option>
+                                    <option value="hiposodica">Hiposódica</option>
+                                    <option value="hipolipidica">Hipolipídica</option>
+                                    <option value="renal">Renal</option>
+                                    <option value="hipocalorica">Hipocalórica</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fechaInicioDieta" class="form-label fw-semibold">Fecha de Inicio:</label>
+                                <input type="date" class="form-control" id="fechaInicioDieta" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="restriccionesAlimenticias" class="form-label fw-semibold">Restricciones Alimenticias:</label>
+                            <textarea class="form-control" id="restriccionesAlimenticias" rows="2" placeholder="Alergias, intolerancias, etc..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="observacionesDieta" class="form-label fw-semibold">Observaciones:</label>
+                            <textarea class="form-control" id="observacionesDieta" rows="3" placeholder="Indicaciones especiales del médico..."></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="medicoResponsable" class="form-label fw-semibold">Médico Responsable:</label>
+                                <input type="text" class="form-control" id="medicoResponsable" placeholder="Nombre del médico">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cedulaMedico" class="form-label fw-semibold">Cédula Profesional:</label>
+                                <input type="text" class="form-control" id="cedulaMedico" placeholder="Cédula del médico">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Guardar Asociación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Dieta del Paciente -->
+    <div class="modal fade" id="modalVerDieta" tabindex="-1" aria-labelledby="modalVerDietaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="modalVerDietaLabel">
+                        <i class="fas fa-eye me-2"></i>Detalles de Dieta del Paciente
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Datos del Paciente</h6>
+                            <p class="mb-1"><strong>Nombre:</strong> Juan Pérez García</p>
+                            <p class="mb-1"><strong>Expediente:</strong> 12345</p>
+                            <p class="mb-1"><strong>Habitación:</strong> 301</p>
+                            <p class="mb-1"><strong>Edad:</strong> 58 años</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary">Información Médica</h6>
+                            <p class="mb-1"><strong>Diagnóstico:</strong> Diabetes Mellitus Tipo 2</p>
+                            <p class="mb-1"><strong>Médico:</strong> Dr. Roberto Sánchez</p>
+                            <p class="mb-1"><strong>Cédula:</strong> 1234567</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h6 class="text-primary">Dieta Asignada</h6>
+                            <p class="mb-1"><strong>Tipo de Dieta:</strong> <span class="badge bg-danger">Diabética</span></p>
+                            <p class="mb-1"><strong>Fecha de Inicio:</strong> 01/11/2025</p>
+                            <p class="mb-1"><strong>Restricciones:</strong> Sin azúcar, control de carbohidratos</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="text-primary">Características de la Dieta</h6>
+                            <ul class="mb-0">
+                                <li>Controlada en carbohidratos simples</li>
+                                <li>Alta en fibra dietética</li>
+                                <li>Sin azúcares añadidos</li>
+                                <li>Fraccionada en 5 tiempos de comida</li>
+                                <li>Incluye alimentos de bajo índice glucémico</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="text-primary">Observaciones</h6>
+                            <p class="mb-0">Paciente con buen apego a tratamiento. Control de glucosa en ayuno. Evitar frutas con alto contenido de azúcar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cerrar
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-print me-2"></i>Imprimir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Modificar Dieta -->
+    <div class="modal fade" id="modalModificarDieta" tabindex="-1" aria-labelledby="modalModificarDietaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalModificarDietaLabel">
+                        <i class="fas fa-edit me-2"></i>Modificar Dieta del Paciente
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <strong>Paciente:</strong> Juan Pérez García - Expediente: 12345
+                    </div>
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="modificarDiagnostico" class="form-label fw-semibold">Diagnóstico:</label>
+                                <input type="text" class="form-control" id="modificarDiagnostico" value="Diabetes Mellitus Tipo 2">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="modificarTipoDieta" class="form-label fw-semibold">Tipo de Dieta:</label>
+                                <select class="form-select" id="modificarTipoDieta">
+                                    <option value="normal">Normal</option>
+                                    <option value="blanda">Blanda</option>
+                                    <option value="liquida">Líquida</option>
+                                    <option value="diabetica" selected>Diabética</option>
+                                    <option value="hiposodica">Hiposódica</option>
+                                    <option value="hipolipidica">Hipolipídica</option>
+                                    <option value="renal">Renal</option>
+                                    <option value="hipocalorica">Hipocalórica</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="modificarFechaInicio" class="formlabel fw-semibold">Fecha de Modificación:</label>
+<input type="date" class="form-control" id="modificarFechaInicio" value="2025-11-05">
+</div>
+<div class="col-md-6">
+<label for="modificarMotivoModificacion" class="form-label fw-semibold">Motivo de Modificación:</label>
+<select class="form-select" id="modificarMotivoModificacion">
+<option value="">Seleccione motivo...</option>
+<option value="mejoria">Mejoría clínica</option>
+<option value="cambio_diagnostico">Cambio de diagnóstico</option>
+<option value="prescripcion">Prescripción médica</option>
+<option value="intolerancia">Intolerancia alimentaria</option>
+<option value="otro">Otro</option>
+</select>
+</div>
+</div>
+<div class="mb-3">
+<label for="modificarRestricciones" class="form-label fw-semibold">Restricciones Alimenticias:</label>
+<textarea class="form-control" id="modificarRestricciones" rows="2">Sin azúcar, control de carbohidratos</textarea>
+</div>
+<div class="mb-3">
+<label for="modificarObservaciones" class="form-label fw-semibold">Observaciones:</label>
+<textarea class="form-control" id="modificarObservaciones" rows="3">Paciente con buen apego a tratamiento. Control de glucosa en ayuno.</textarea>
+</div>
+<div class="row mb-3">
+<div class="col-md-6">
+<label for="modificarMedico" class="form-label fw-semibold">Médico Responsable:</label>
+<input type="text" class="form-control" id="modificarMedico" value="Dr. Roberto Sánchez">
+</div>
+<div class="col-md-6">
+<label for="modificarCedula" class="form-label fw-semibold">Cédula Profesional:</label>
+<input type="text" class="form-control" id="modificarCedula" value="1234567">
+</div>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+<i class="fas fa-times me-2"></i>Cancelar
+</button>
+<button type="button" class="btn btn-primary">
+<i class="fas fa-save me-2"></i>Guardar Cambios
+</button>
+</div>
+</div>
+</div>
+</div>
+
+  <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<!--fin contenido-->
+ <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Recetas / Tratamientos</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <header>
+    
+
+      <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary">
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniMedico.html" class="nav-link fw-semibold px-3 text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="PacientesAsig.html" class="nav-link fw-semibold px-3 active text-primary">
+                                Pacientes Asignados
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="HistorialCli.html" class="nav-link fw-semibold px-3 text-primary">
+                                Historial Clínico
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="NotMedicas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Notas Médicas Diarias
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RecetTrata.html" class="nav-link fw-semibold px-3 text-primary">
+                                Recetas / Tratamientos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ResulEstudios.html" class="nav-link fw-semibold px-3 text-primary">
+                                Resultados / Estudios
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <main class="container my-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="mb-3"><i class="fas fa-prescription-bottle-alt text-success"></i> Recetas y Tratamientos</h2>
+                <p class="text-muted">Prescribir medicamentos y gestionar tratamientos médicos</p>
+            </div>
+        </div>
+
+        <!-- Selección de Paciente -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-user-injured"></i> Seleccionar Paciente</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="GET" action="">
+                            <div class="row">
+                                <div class="col-md-10 mb-2">
+                                    <select class="form-select form-select-lg" name="paciente" required>
+                                        <option value="">Seleccione un paciente...</option>
+                                        <option value="1" selected>María González Pérez - NSS: 12345678901 - Hab: 301-A</option>
+                                        <option value="2">Carlos Ramírez López - NSS: 98765432109 - Hab: 305-B</option>
+                                        <option value="3">Ana Martínez Torres - NSS: 45678912301 - Hab: UCI-102</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-sync-alt"></i> Cargar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <button class="btn btn-success btn-lg me-2 mb-2" data-bs-toggle="modal" data-bs-target="#modalNuevaReceta">
+                    <i class="fas fa-plus-circle"></i> Nueva Receta Médica
+                </button>
+                <button class="btn btn-primary btn-lg me-2 mb-2" data-bs-toggle="modal" data-bs-target="#modalTratamientoActivo">
+                    <i class="fas fa-pills"></i> Ver Tratamiento Activo
+                </button>
+                <button class="btn btn-info btn-lg text-white mb-2" data-bs-toggle="modal" data-bs-target="#modalHistorialRecetas">
+                    <i class="fas fa-history"></i> Historial de Recetas
+                </button>
+            </div>
+        </div>
+
+        <!-- Tratamiento Actual -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-prescription"></i> Tratamiento Actual - María González Pérez</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info" role="alert">
+                            <strong><i class="fas fa-info-circle"></i> Paciente:</strong> María González Pérez | 
+                            <strong>Expediente:</strong> EXP-2025-001 | 
+                            <strong>Diagnóstico:</strong> Diabetes Mellitus Tipo 2
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>Medicamento</th>
+                                        <th>Presentación</th>
+                                        <th>Dosis</th>
+                                        <th>Vía</th>
+                                        <th>Frecuencia</th>
+                                        <th>Duración</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Insulina NPH</strong></td>
+                                        <td>Frasco 10ml</td>
+                                        <td>20 UI</td>
+                                        <td>Subcutánea</td>
+                                        <td>Cada 12 horas</td>
+                                        <td>Continuo</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditarMed1">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalSuspenderMed">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Metformina</strong></td>
+                                        <td>Tabletas 850mg</td>
+                                        <td>850 mg</td>
+                                        <td>Oral</td>
+                                        <td>Cada 12 horas</td>
+                                        <td>Continuo</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Atorvastatina</strong></td>
+                                        <td>Tabletas 20mg</td>
+                                        <td>20 mg</td>
+                                        <td>Oral</td>
+                                        <td>Cada 24 horas</td>
+                                        <td>30 días</td>
+                                        <td><span class="badge bg-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recetas Recientes -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-prescription"></i> Recetas Recientes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <div class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1"><i class="fas fa-file-medical"></i> Receta #2025-0089</h6>
+                                    <small class="text-muted">09/11/2025</small>
+                                </div>
+                                <p class="mb-1">Dr. Gael Aguirre - Medicina Interna</p>
+                                <small><strong>Medicamentos:</strong> Insulina NPH, Metformina, Atorvastatina (3 medicamentos)</small>
+                                <div class="mt-2">
+                                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalVerReceta1">
+                                        <i class="fas fa-eye"></i> Ver Receta
+                                    </button>
+                                    <button class="btn btn-success btn-sm">
+                                        <i class="fas fa-print"></i> Imprimir
+                                    </button>
+                                    <button class="btn btn-info btn-sm text-white" data-bs-toggle="modal" data-bs-target="#modalEnviarFarmacia">
+                                        <i class="fas fa-paper-plane"></i> Enviar a Farmacia
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1"><i class="fas fa-file-medical"></i> Receta #2025-0065</h6>
+                                    <small class="text-muted">05/11/2025</small>
+                                </div>
+                                <p class="mb-1">Dra. Evelin Gomez - Medicina Interna</p>
+                                <small><strong>Medicamentos:</strong> Omeprazol, Paracetamol (2 medicamentos)</small>
+                                <div class="mt-2">
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Ver Receta
+                                    </button>
+                                    <button class="btn btn-success btn-sm">
+                                        <i class="fas fa-print"></i> Imprimir
+                                    </button>
+                                    <span class="badge bg-success ms-2">Surtida en Farmacia</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Nueva Receta Médica -->
+    <div class="modal fade" id="modalNuevaReceta" tabindex="-1" aria-labelledby="modalNuevaRecetaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalNuevaRecetaLabel"><i class="fas fa-prescription"></i> Nueva Receta Médica</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="guardar_receta.php">
+                        <div class="alert alert-info" role="alert">
+                            <strong>Paciente:</strong> María González Pérez | <strong>Edad:</strong> 58 años | <strong>NSS:</strong> 12345678901
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Fecha de Prescripción</label>
+                                <input type="date" class="form-control" name="fecha" value="2025-11-09" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Diagnóstico</label>
+                                <input type="text" class="form-control" name="diagnostico" value="Diabetes Mellitus Tipo 2 descompensada" required>
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary mb-3 border-bottom pb-2">Medicamentos a Prescribir</h6>
+
+                        <!-- Medicamento 1 -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-light">
+                                <strong>Medicamento #1</strong>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nombre del Medicamento</label>
+                                        <input type="text" class="form-control" name="medicamento1" placeholder="Ej: Metformina" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Presentación</label>
+                                        <input type="text" class="form-control" name="presentacion1" placeholder="Ej: Tabletas 850mg" required>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Dosis</label>
+                                        <input type="text" class="form-control" name="dosis1" placeholder="Ej: 850 mg" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Vía de Administración</label>
+                                        <select class="form-select" name="via1" required>
+                                            <option value="">Seleccione...</option>
+                                            <option value="oral">Oral</option>
+                                            <option value="subcutanea">Subcutánea</option>
+                                            <option value="intravenosa">Intravenosa</option>
+                                            <option value="intramuscular">Intramuscular</option>
+                                            <option value="topica">Tópica</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Frecuencia</label>
+                                        <input type="text" class="form-control" name="frecuencia1" placeholder="Ej: Cada 12 horas" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Duración</label>
+                                        <input type="text" class="form-control" name="duracion1" placeholder="Ej: 30 días" required>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Indicaciones Especiales</label>
+                                    <textarea class="form-control" name="indicaciones1" rows="2" placeholder="Tomar con alimentos, evitar alcohol, etc..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-outline-primary mb-3">
+                            <i class="fas fa-plus"></i> Agregar Otro Medicamento
+                        </button>
+
+                        <h6 class="text-primary mb-3 border-bottom pb-2 mt-4">Indicaciones Generales</h6>
+                        <div class="mb-3">
+                            <textarea class="form-control" name="indicaciones_generales" rows="4" placeholder="Indicaciones generales para el paciente sobre el tratamiento..."></textarea>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="enviarFarmacia" name="enviar_farmacia" checked>
+                            <label class="form-check-label" for="enviarFarmacia">
+                                Enviar automáticamente a farmacia para surtido
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Borrador</button>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-signature"></i> Firmar y Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Ver Receta -->
+    <div class="modal fade" id="modalVerReceta1" tabindex="-1" aria-labelledby="modalVerReceta1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalVerReceta1Label"><i class="fas fa-file-prescription"></i> Receta Médica #2025-0089</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <h5>RECETA MÉDICA</h5>
+                        <p class="mb-0">Hospital Central Universitario</p>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Fecha:</strong> 09/11/2025</p>
+                            <p class="mb-1"><strong>Folio:</strong> 2025-0089</p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <p class="mb-1"><strong>Dr. Gael Aguirre</strong></p>
+                            <p class="mb-1">Cédula: 1234567</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <h6>Datos del Paciente:</h6>
+                        <p class="mb-1"><strong>Nombre:</strong> María González Pérez</p>
+                        <p class="mb-1"><strong>Edad:</strong> 58 años</p>
+                        <p class="mb-1"><strong>NSS:</strong> 12345678901</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Diagnóstico:</h6>
+                        <p>Diabetes Mellitus Tipo 2 descompensada</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Rx/</h6>
+                        <ol>
+                            <li class="mb-2">
+                                <strong>Insulina NPH</strong> - Frasco 10ml<br>
+                                <small>Dosis: 20 UI subcutánea cada 12 horas<br>
+                                Duración: Continuo</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Metformina</strong> - Tabletas 850mg<br>
+                                <small>Dosis: 850 mg vía oral cada 12 horas con alimentos<br>
+                                Duración: Continuo</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Atorvastatina</strong> - Tabletas 20mg<br>
+                                <small>Dosis: 20 mg vía oral cada 24 horas por la noche<br>
+                                Duración: 30 días</small>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Indicaciones Generales:</h6>
+                        <p>Tomar los medicamentos en los horarios indicados. Metformina con alimentos para evitar molestias gástricas. Continuar con dieta y ejercicio. Monitoreo de glucosa en casa.</p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0">_______________________________</p>
+                        <p class="mb-0"><strong>Dr. Gael Aguirre</strong></p>
+                        <p class="mb-0 small">Medicina Interna - Cédula: 1234567</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-success"><i class="fas fa-print"></i> Imprimir</button>
+                    <button type="button" class="btn btn-primary"><i class="fas fa-file-pdf"></i> Descargar PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!-- Modal: Ver Receta -->
+    <div class="modal fade" id="modalVerReceta1" tabindex="-1" aria-labelledby="modalVerReceta1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalVerReceta1Label"><i class="fas fa-file-prescription"></i> Receta Médica #2025-0089</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <h5>RECETA MÉDICA</h5>
+                        <p class="mb-0">Hospital Central Universitario</p>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Fecha:</strong> 09/11/2025</p>
+                            <p class="mb-1"><strong>Folio:</strong> 2025-0089</p>
+                        </div>
+                        <div class="col-6 text-end">
+                            <p class="mb-1"><strong>Dr. Gael Aguirre</strong></p>
+                            <p class="mb-1">Cédula: 1234567</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <h6>Datos del Paciente:</h6>
+                        <p class="mb-1"><strong>Nombre:</strong> María González Pérez</p>
+                        <p class="mb-1"><strong>Edad:</strong> 58 años</p>
+                        <p class="mb-1"><strong>NSS:</strong> 12345678901</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Diagnóstico:</h6>
+                        <p>Diabetes Mellitus Tipo 2 descompensada</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Rx/</h6>
+                        <ol>
+                            <li class="mb-2">
+                                <strong>Insulina NPH</strong> - Frasco 10ml<br>
+                                <small>Dosis: 20 UI subcutánea cada 12 horas<br>
+                                Duración: Continuo</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Metformina</strong> - Tabletas 850mg<br>
+                                <small>Dosis: 850 mg vía oral cada 12 horas con alimentos<br>
+                                Duración: Continuo</small>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Atorvastatina</strong> - Tabletas 20mg<br>
+                                <small>Dosis: 20 mg vía oral cada 24 horas por la noche<br>
+                                Duración: 30 días</small>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Indicaciones Generales:</h6>
+                        <p>Tomar los medicamentos en los horarios indicados. Metformina con alimentos para evitar molestias gástricas. Continuar con dieta y ejercicio. Monitoreo de glucosa en casa.</p>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0">_______________________________</p>
+                        <p class="mb-0"><strong>Dr. Gael Aguirre</strong></p>
+                        <p class="mb-0 small">Medicina Interna - Cédula: 1234567</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-success"><i class="fas fa-print"></i> Imprimir</button>
+                    <button type="button" class="btn btn-primary"><i class="fas fa-file-pdf"></i> Descargar PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Enviar a Farmacia -->
+    <div class="modal fade" id="modalEnviarFarmacia" tabindex="-1" aria-labelledby="modalEnviarFarmaciaLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="modalEnviarFarmaciaLabel"><i class="fas fa-hospital"></i> Enviar Receta a Farmacia</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-success" role="alert">
+                        <i class="fas fa-check-circle"></i> <strong>Receta #2025-0089</strong> lista para enviar
+                    </div>
+
+                    <p><strong>Paciente:</strong> María González Pérez</p>
+                    <p><strong>Medicamentos a surtir:</strong> 3</p>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Seleccionar Farmacia</label>
+                        <select class="form-select" required>
+                            <option selected>Farmacia Central - Piso 1</option>
+                            <option>Farmacia de Urgencias</option>
+                            <option>Farmacia Externa</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Prioridad</label>
+                        <select class="form-select">
+                            <option>Normal</option>
+                            <option>Urgente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="notificarPaciente" checked>
+                        <label class="form-check-label" for="notificarPaciente">
+                            Notificar al paciente cuando esté lista
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success"><i class="fas fa-paper-plane"></i> Enviar a Farmacia</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-white py-3 mt-5" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+                
+                <div class="col-md-10 col-12 text-center">
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="#" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+                    <div>
+                        <small>&copy; Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

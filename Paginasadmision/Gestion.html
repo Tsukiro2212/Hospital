@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdmicion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="RegistrarPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Registrar paciente
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntradasYSalidas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Entradas y salidas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="AsignarArea.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Asignar area
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="BuscarPaciente.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Buscar paciente
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Gestion.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Gestion
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center text-primary fw-bold mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i>Gestión de Incidencias Administrativas
+            </h2>
+
+            <!-- Resumen de Incidencias -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card text-center shadow-sm priority-high">
+                        <div class="card-body">
+                            <i class="fas fa-exclamation-circle fa-3x text-danger mb-3"></i>
+                            <h3 class="fw-bold text-danger">3</h3>
+                            <p class="text-muted mb-0">Incidencias Críticas</p>
+                            <small class="text-muted">Requieren atención inmediata</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center shadow-sm priority-medium">
+                        <div class="card-body">
+                            <i class="fas fa-exclamation fa-3x text-warning mb-3"></i>
+                            <h3 class="fw-bold text-warning">7</h3>
+                            <p class="text-muted mb-0">Incidencias Moderadas</p>
+                            <small class="text-muted">Resolver en 24-48 horas</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center shadow-sm priority-low">
+                        <div class="card-body">
+                            <i class="fas fa-info-circle fa-3x text-success mb-3"></i>
+                            <h3 class="fw-bold text-success">12</h3>
+                            <p class="text-muted mb-0">Incidencias Resueltas Hoy</p>
+                            <small class="text-muted">Estado satisfactorio</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registrar Nueva Incidencia -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Registrar Nueva Incidencia</h5>
+                </div>
+                <div class="card-body">
+                    <form id="formIncidencia">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Tipo de Incidencia <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="datos_incorrectos">Datos del paciente incorrectos</option>
+                                    <option value="area_incorrecta">Paciente en área incorrecta</option>
+                                    <option value="duplicado">Registro duplicado</option>
+                                    <option value="falta_seguro">Falta número de seguro social</option>
+                                    <option value="documentacion">Documentación incompleta</option>
+                                    <option value="comunicacion">Falla en comunicación interdepartamental</option>
+                                    <option value="sistema">Problema técnico del sistema</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Prioridad <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="alta" class="text-danger">🔴 Alta - Requiere atención inmediata</option>
+                                    <option value="media" class="text-warning">🟡 Media - Resolver en 24-48 horas</option>
+                                    <option value="baja" class="text-success">🟢 Baja - No es urgente</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Número de Seguro del Paciente (si aplica)</label>
+                                <input type="text" class="form-control" placeholder="223107252">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Área Relacionada</label>
+                                <select class="form-select">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="MED">MED - Medicina Interna</option>
+                                    <option value="CIR">CIR - Cirugía General</option>
+                                    <option value="PED">PED - Pediatría</option>
+                                    <option value="OBS">OBS - Obstetricia</option>
+                                    <option value="UCI">UCI - Cuidados Intensivos</option>
+                                    <option value="NEON">NEON - Neonatología</option>
+                                    <option value="ADMISION">Admisión</option>
+                                    <option value="ARCHIVO">Archivo</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Descripción Detallada de la Incidencia <span class="text-danger">*</span></label>
+                                <textarea class="form-control" rows="4" required placeholder="Describa detalladamente el problema encontrado..."></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Reportado por <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required placeholder="Nombre del empleado">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha y Hora del Reporte</label>
+                                <input type="datetime-local" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-save me-2"></i>Registrar Incidencia
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <i class="fas fa-times me-2"></i>Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista de Incidencias Activas -->
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Incidencias Pendientes de Resolución</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-warning">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tipo</th>
+                                    <th>Paciente</th>
+                                    <th>Área</th>
+                                    <th>Descripción</th>
+                                    <th>Prioridad</th>
+                                    <th>Fecha Reporte</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="priority-high">
+                                    <td><strong>#001</strong></td>
+                                    <td><span class="badge bg-danger">Área Incorrecta</span></td>
+                                    <td>José Ramírez<br><small class="text-muted">223107256</small></td>
+                                    <td><span class="badge bg-info">UCI</span></td>
+                                    <td>Paciente asignado a UCI pero requiere MED</td>
+                                    <td><span class="badge bg-danger">🔴 Alta</span></td>
+                                    <td>05/11/2025<br><small>10:30 AM</small></td>
+                                    <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#modalResolver">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#modalDetalle">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="priority-high">
+                                    <td><strong>#002</strong></td>
+                                    <td><span class="badge bg-danger">Falta Seguro</span></td>
+                                    <td>Ana Patricia Vega<br><small class="text-muted">Sin número</small></td>
+                                    <td><span class="badge bg-info">PED</span></td>
+                                    <td>Paciente sin número de seguro social asignado</td>
+                                    <td><span class="badge bg-danger">🔴 Alta</span></td>
+                                    <td>05/11/2025<br><small>09:15 AM</small></td>
+                                    <td><span class="badge bg-info">En Proceso</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="priority-medium">
+                                    <td><strong>#003</strong></td>
+                                    <td><span class="badge bg-warning text-dark">Datos Incorrectos</span></td>
+                                    <td>María Fernández<br><small class="text-muted">223107253</small></td>
+                                    <td><span class="badge bg-info">PED</span></td>
+                                    <td>Fecha de nacimiento incorrecta en el sistema</td>
+                                    <td><span class="badge bg-warning text-dark">🟡 Media</span></td>
+                                    <td>04/11/2025<br><small>16:00 PM</small></td>
+                                    <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="priority-medium">
+                                    <td><strong>#004</strong></td>
+                                    <td><span class="badge bg-warning text-dark">Documentación</span></td>
+                                    <td>Carlos Mendoza<br><small class="text-muted">223107254</small></td>
+                                    <td><span class="badge bg-info">CIR</span></td>
+                                    <td>Falta consentimiento informado firmado</td>
+                                    <td><span class="badge bg-warning text-dark">🟡 Media</span></td>
+                                    <td>04/11/2025<br><small>14:30 PM</small></td>
+                                    <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incidencias Resueltas Recientes -->
+            <div class="card shadow mt-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Incidencias Resueltas Recientemente</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead class="table-success">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tipo</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha Reporte</th>
+                                    <th>Fecha Resolución</th>
+                                    <th>Resuelto Por</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#050</td>
+                                    <td><span class="badge bg-secondary">Duplicado</span></td>
+                                    <td>Registro duplicado eliminado correctamente</td>
+                                    <td>03/11/2025</td>
+                                    <td>05/11/2025</td>
+                                    <td>Admin. Sistema</td>
+                                </tr>
+                                <tr>
+                                    <td>#049</td>
+                                    <td><span class="badge bg-secondary">Sistema</span></td>
+                                    <td>Error en asignación automática corregido</td>
+                                    <td>04/11/2025</td>
+                                    <td>04/11/2025</td>
+                                    <td>Soporte IT</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Resolver Incidencia -->
+    <div class="modal fade" id="modalResolver" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Resolver Incidencia</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Solución Aplicada</label>
+                            <textarea class="form-control" rows="3" placeholder="Describa la solución implementada..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Resuelto por</label>
+                            <input type="text" class="form-control" placeholder="Nombre del empleado">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="alert('Incidencia marcada como resuelta')">
+                        <i class="fas fa-check me-2"></i>Marcar como Resuelta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Logo -->
+                <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+                    <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+                </div>
+        
+        
+                <div class="col-md-10 col-12 text-center">
+          
+                    <div class="d-flex justify-content-center gap-3 mb-2">
+                        <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                            <i class="fab fa-tiktok fa-lg"></i>
+                        </a>
+                        <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                    </div>
+  
+                    <div>
+                        <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

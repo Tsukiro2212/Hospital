@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniFinanzas.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Compras.html" class="nav-link fw-semibold px-3 text-primary">
+                                Compras
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Tramitacion.html" class="nav-link fw-semibold px-3 text-primary">
+                                Tramitacion de Pago
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Metodos.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Metodos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Reportes.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Reportes Finanzas
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <h2 class="mb-4"><i class="bi bi-wallet2"></i> Configuración de Métodos de Pago</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Configure los métodos de pago disponibles en el hospital y sus comisiones asociadas.
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="bi bi-cash-stack"></i> Efectivo</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="efectivoActivo" checked>
+                            <label class="form-check-label" for="efectivoActivo">
+                                <strong>Método Activo</strong>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comisión (%)</label>
+                            <input type="number" class="form-control" value="0" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="2">Pago en efectivo directo en caja</textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Última actualización: 01/11/2025</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="bi bi-credit-card"></i> Tarjeta de Crédito/Débito</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="tarjetaActivo" checked>
+                            <label class="form-check-label" for="tarjetaActivo">
+                                <strong>Método Activo</strong>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comisión (%)</label>
+                            <input type="number" class="form-control" value="2.5" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="2">Pago con tarjeta bancaria Visa, Mastercard, American Express</textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Última actualización: 15/10/2025</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="bi bi-hospital"></i> Seguro Médico</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="seguroActivo" checked>
+                            <label class="form-check-label" for="seguroActivo">
+                                <strong>Método Activo</strong>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comisión (%)</label>
+                            <input type="number" class="form-control" value="0" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="2">Pago a través de aseguradoras afiliadas</textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Última actualización: 20/10/2025</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="bi bi-bank"></i> Transferencia Bancaria</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="transferenciaActivo" checked>
+                            <label class="form-check-label" for="transferenciaActivo">
+                                <strong>Método Activo</strong>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comisión (%)</label>
+                            <input type="number" class="form-control" value="0" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="2">Transferencia electrónica bancaria</textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Última actualización: 05/10/2025</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-secondary">
+                    <div class="card-header bg-secondary text-white">
+                        <h5><i class="bi bi-phone"></i> Pago Móvil</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="movilActivo">
+                            <label class="form-check-label" for="movilActivo">
+                                <strong>Método Activo</strong>
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comisión (%)</label>
+                            <input type="number" class="form-control" value="1.5" step="0.01" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="2">Pago mediante aplicaciones móviles</textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Última actualización: N/A</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-dark">
+                    <div class="card-header bg-dark text-white">
+                        <h5><i class="bi bi-plus-circle"></i> Agregar Nuevo Método</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <i class="bi bi-plus-circle" style="font-size: 4rem; color: #6c757d;"></i>
+                        <p class="mt-3">Haga clic para agregar un nuevo método de pago personalizado</p>
+                        <button class="btn btn-success">
+                            <i class="bi bi-plus-circle"></i> Crear Método de Pago
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-building"></i> Aseguradoras Afiliadas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#nuevaAseguradoraModal">
+                            <i class="bi bi-plus-circle"></i> Agregar Aseguradora
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Aseguradora</th>
+                                <th>Número de Convenio</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Seguros Monterrey</td>
+                                <td>CONV-2024-001</td>
+                                <td>555-1000</td>
+                                <td>hospital@segurosmonterrey.com</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AXA Seguros</td>
+                                <td>CONV-2024-002</td>
+                                <td>555-2000</td>
+                                <td>convenios@axa.com.mx</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>GNP Seguros</td>
+                                <td>CONV-2024-003</td>
+                                <td>555-3000</td>
+                                <td>salud@gnp.com.mx</td>
+                                <td><span class="badge bg-success">Activo</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Metlife</td>
+                                <td>CONV-2023-015</td>
+                                <td>555-4000</td>
+                                <td>medico@metlife.com.mx</td>
+                                <td><span class="badge bg-warning">Pendiente Renovación</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="bi bi-graph-up-arrow"></i> Estadísticas de Uso por Método</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Uso del Mes Actual</h6>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Efectivo</span>
+                                <span>342 transacciones (43%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 43%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Tarjeta</span>
+                                <span>298 transacciones (37%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 37%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Seguro Médico</span>
+                                <span>156 transacciones (20%)</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Monto Total por Método</h6>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-cash text-success"></i> Efectivo</span>
+                                <strong>$512,340.00</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-credit-card text-primary"></i> Tarjeta</span>
+                                <strong>$487,650.00</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-hospital text-info"></i> Seguro</span>
+                                <strong>$287,460.00</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between bg-light">
+                                <strong>Total del Mes:</strong>
+                                <strong class="text-primary">$1,287,450.00</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Nueva Aseguradora -->
+    <div class="modal fade" id="nuevaAseguradoraModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Agregar Nueva Aseguradora</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre de la Aseguradora</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Número de Convenio</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Inicio del Convenio</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Vencimiento</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Dirección</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success">Guardar Aseguradora</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

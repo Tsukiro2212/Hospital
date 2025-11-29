@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Gestión de facturas</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniAdministracion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Informe.html" class="nav-link fw-semibold px-3 text-primary">
+                                   Informe de Gastos
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InformeIngresos.html" class="nav-link fw-semibold px-3 text-primary">
+                               Informe de Ingresos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="GestdeFacturas.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Gestión de Facturas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Auditoria.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Auditorías
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+        <!-- Título -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-primary fw-bold">
+                    <i class="fas fa-file-invoice me-2"></i>Gestión de Facturas
+                </h1>
+                <p class="text-muted">Modificar, validar y enviar facturas al departamento de finanzas</p>
+            </div>
+        </div>
+
+        <!-- Botones de Acción Rápida -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#nuevaFacturaModal">
+                    <i class="fas fa-plus-circle me-2"></i>Nueva Factura
+                </button>
+                <button class="btn btn-success me-2">
+                    <i class="fas fa-file-excel me-2"></i>Exportar Excel
+                </button>
+                <button class="btn btn-danger">
+                    <i class="fas fa-file-pdf me-2"></i>Exportar PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Resumen de Facturas -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-file-invoice-dollar fa-3x text-primary mb-3"></i>
+                        <h6 class="text-muted mb-2">Total Facturas</h6>
+                        <h3 class="fw-bold text-primary mb-0">48</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                        <h6 class="text-muted mb-2">Pendientes Validar</h6>
+                        <h3 class="fw-bold text-warning mb-0">12</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h6 class="text-muted mb-2">Validadas</h6>
+                        <h3 class="fw-bold text-success mb-0">32</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-paper-plane fa-3x text-info mb-3"></i>
+                        <h6 class="text-muted mb-2">Enviadas a Finanzas</h6>
+                        <h3 class="fw-bold text-info mb-0">28</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtros de Búsqueda</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Estado</label>
+                        <select class="form-select">
+                            <option selected>Todos los estados</option>
+                            <option value="1">Borrador</option>
+                            <option value="2">Pendiente Validación</option>
+                            <option value="3">Validada</option>
+                            <option value="4">Enviada a Finanzas</option>
+                            <option value="5">Rechazada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Proveedor</label>
+                        <input type="text" class="form-control" placeholder="Buscar proveedor...">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Fecha Desde</label>
+                        <input type="date" class="form-control" value="2025-11-01">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Fecha Hasta</label>
+                        <input type="date" class="form-control" value="2025-11-09">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Folio</label>
+                        <input type="text" class="form-control" placeholder="# Factura">
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary me-2">
+                            <i class="fas fa-search me-2"></i>Buscar
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-redo me-2"></i>Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Facturas -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Listado de Facturas</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>
+                                    <input class="form-check-input" type="checkbox">
+                                </th>
+                                <th>Folio</th>
+                                <th>Fecha Emisión</th>
+                                <th>Proveedor</th>
+                                <th>Concepto</th>
+                                <th class="text-end">Subtotal</th>
+                                <th class="text-end">IVA</th>
+                                <th class="text-end">Total</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2145</td>
+                                <td>08/11/2025</td>
+                                <td>Meditech Supplies S.A. de C.V.</td>
+                                <td>Compra de material quirúrgico desechable</td>
+                                <td class="text-end">$7,327.59</td>
+                                <td class="text-end">$1,172.41</td>
+                                <td class="text-end fw-bold">$8,500.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-warning">Pendiente</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#validarFacturaModal">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success me-1">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2144</td>
+                                <td>07/11/2025</td>
+                                <td>Farmacia Central del Valle</td>
+                                <td>Adquisición de medicamentos genéricos</td>
+                                <td class="text-end">$11,120.69</td>
+                                <td class="text-end">$1,779.31</td>
+                                <td class="text-end fw-bold">$12,900.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">Validada</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#enviarFinanzasModal">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2143</td>
+                                <td>07/11/2025</td>
+                                <td>BioSalud Equipos Médicos</td>
+                                <td>Mantenimiento de equipo de rayos X</td>
+                                <td class="text-end">$5,362.07</td>
+                                <td class="text-end">$857.93</td>
+                                <td class="text-end fw-bold">$6,220.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-info text-white">Enviada</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2142</td>
+                                <td>06/11/2025</td>
+                                <td>Alimentos NutriVida</td>
+                                <td>Servicio de alimentos para pacientes</td>
+                                <td class="text-end">$2,758.62</td>
+                                <td class="text-end">$441.38</td>
+                                <td class="text-end fw-bold">$3,200.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-danger">Rechazada</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#validarFacturaModal">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="fas fa-comment"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2141</td>
+                                <td>05/11/2025</td>
+                                <td>LimpiaPlus S.A.</td>
+                                <td>Productos de limpieza hospitalaria</td>
+                                <td class="text-end">$4,905.17</td>
+                                <td class="text-end">$784.83</td>
+                                <td class="text-end fw-bold">$5,690.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">Validada</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox">
+                                </td>
+                                <td class="fw-bold">#FAC-2140</td>
+                                <td>04/11/2025</td>
+                                <td>Oxigenar Medical Systems</td>
+                                <td>Recarga y mantenimiento de tanques de oxígeno</td>
+                                <td class="text-end">$7,672.41</td>
+                                <td class="text-end">$1,227.59</td>
+                                <td class="text-end fw-bold">$8,900.00</td>
+                                <td class="text-center">
+                                    <span class="badge bg-warning">Pendiente</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#validarFacturaModal">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success me-1">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="table-light">
+                            <tr>
+                                <td colspan="7" class="text-end fw-bold fs-5">TOTAL PÁGINA:</td>
+                                <td class="text-end fw-bold text-primary fs-5">$45,410.00</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-light">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <button class="btn btn-success btn-sm me-2">
+                            <i class="fas fa-check-double me-1"></i>Validar Seleccionadas
+                        </button>
+                        <button class="btn btn-info btn-sm">
+                            <i class="fas fa-paper-plane me-1"></i>Enviar a Finanzas
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <nav aria-label="Navegación de páginas">
+                            <ul class="pagination justify-content-end mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Siguiente</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nueva Factura -->
+    <div class="modal fade" id="nuevaFacturaModal" tabindex="-1" aria-labelledby="nuevaFacturaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="nuevaFacturaModalLabel">
+                        <i class="fas fa-plus-circle me-2"></i>Nueva Factura
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Folio Factura</label>
+                            <input type="text" class="form-control" placeholder="Ej: FAC-2146">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Fecha Emisión</label>
+                            <input type="date" class="form-control" value="2025-11-09">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Proveedor</label>
+                            <select class="form-select">
+                                <option selected>Seleccionar proveedor</option>
+                                <option>Frutas y Verduras SA</option>
+                                <option>Carnes Premium</option>
+                                <option>Lácteos del Valle</option>
+                                <option>Limpieza Total</option>
+                                <option>TecniCocina</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">RFC Proveedor</label>
+                            <input type="text" class="form-control" placeholder="RFC">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Concepto</label>
+                            <textarea class="form-control" rows="2" placeholder="Descripción del servicio o producto"></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Subtotal</label>
+                            <input type="number" class="form-control" placeholder="0.00">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">IVA (%)</label>
+                            <input type="number" class="form-control" value="16" placeholder="16">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Total</label>
+                            <input type="number" class="form-control" placeholder="0.00" readonly>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Adjuntar Factura (XML/PDF)</label>
+                            <input type="file" class="form-control" accept=".xml,.pdf">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Notas Adicionales</label>
+                            <textarea class="form-control" rows="2" placeholder="Notas o comentarios"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Guardar Factura
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Validar Factura -->
+    <div class="modal fade" id="validarFacturaModal" tabindex="-1" aria-labelledby="validarFacturaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="validarFacturaModalLabel">
+                        <i class="fas fa-edit me-2"></i>Validar / Modificar Factura
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>Revise cuidadosamente los datos antes de validar la factura
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Folio Factura</label>
+                            <input type="text" class="form-control" value="FAC-2145" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Fecha Emisión</label>
+                            <input type="date" class="form-control" value="2025-11-08">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Proveedor</label>
+                            <input type="text" class="form-control" value="Frutas y Verduras SA">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">RFC Proveedor</label>
+                            <input type="text" class="form-control" value="FVS850123ABC">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Concepto</label>
+                            <textarea class="form-control" rows="2">Productos frescos noviembre</textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Subtotal</label>
+                            <input type="number" class="form-control" value="7327.59">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">IVA</label>
+                            <input type="number" class="form-control" value="1172.41">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Total</label>
+                            <input type="number" class="form-control" value="8500.00">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Verificación de Datos</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check1">
+                                <label class="form-check-label" for="check1">
+                                    Los datos del proveedor son correctos
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check2">
+                                <label class="form-check-label" for="check2">
+                                    Los montos coinciden con el pedido
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="check3">
+                                <label class="form-check-label" for="check3">
+                                    Los archivos XML y PDF están adjuntos
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Comentarios de Validación</label>
+                            <textarea class="form-control" rows="3" placeholder="Agregue comentarios si es necesario"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger">
+                        <i class="fas fa-times me-2"></i>Rechazar
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-check me-2"></i>Validar Factura
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Enviar a Finanzas -->
+<div class="modal fade" id="enviarFinanzasModal" tabindex="-1" aria-labelledby="enviarFinanzasModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="enviarFinanzasModalLabel">
+                    <i class="fas fa-paper-plane me-2"></i>Enviar Factura a Finanzas del Hospital
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3">
+                    Está a punto de enviar la factura seleccionada al <strong>Departamento de Finanzas del Hospital</strong> 
+                    para su revisión, registro y pago correspondiente.
+                </p>
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <div>
+                        Una vez enviada, la factura no podrá modificarse. Asegúrese de que los datos sean correctos.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Folio Factura</label>
+                    <input type="text" class="form-control" value="#FAC-2144" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Departamento Receptor</label>
+                    <select class="form-select">
+                        <option selected>Finanzas Hospitalarias</option>
+                        <option>Contabilidad General</option>
+                        <option>Administración Central</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Mensaje o Comentarios</label>
+                    <textarea class="form-control" rows="3" placeholder="Ej: Factura lista para revisión y pago de proveedor"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Prioridad de Envío</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="prioridad" id="normal" checked>
+                        <label class="form-check-label" for="normal">Normal</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="prioridad" id="urgente">
+                        <label class="form-check-label text-danger" for="urgente">Urgente (Atención inmediata)</label>
+                    </div>
+                </div>
+                <div class="alert alert-info d-flex align-items-center" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <div>
+                        El personal de finanzas recibirá una notificación del envío y podrá proceder con el registro contable.
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Cancelar
+                </button>
+                <button type="button" class="btn btn-info text-white">
+                    <i class="fas fa-paper-plane me-2"></i>Confirmar Envío
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+              <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+            </div>
+            
+            <div class="col-md-10 col-12 text-center">
+              <div class="d-flex justify-content-center gap-3 mb-2">
+                <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+                  <i class="fab fa-facebook-f fa-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+                  <i class="fab fa-instagram fa-lg"></i>
+                </a>
+                <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+                  <i class="fab fa-tiktok fa-lg"></i>
+                </a>
+                <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+                  <i class="fab fa-whatsapp fa-lg"></i>
+                </a>
+              </div>
+      
+              <div>
+                <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+              </div>
+            </div>
+          </div>
+        </div>
+    </footer>
+
+    
+  <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+</body>
+</html>

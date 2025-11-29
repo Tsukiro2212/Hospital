@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Inicio Admisión</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: white;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-primary">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniFarmacia.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Inventario.html" class="nav-link fw-semibold px-3 text-primary">
+                                Inventario
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Alertas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Alertas de Stock
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="Pedidos.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Pedidos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntradasYSalidas.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Entradas y salidas
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <h2 class="mb-4"><i class="bi bi-truck"></i> Control de Entradas y Salidas</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#registrarEntradaModal">
+                    <i class="bi bi-box-arrow-in-down"></i> Registrar Entrada
+                </button>
+            </div>
+            <div class="col-md-6">
+                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#registrarSalidaModal">
+                    <i class="bi bi-box-arrow-up"></i> Registrar Salida
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <input type="date" class="form-control" value="2025-11-05">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>Tipo de movimiento</option>
+                            <option>Entrada</option>
+                            <option>Salida</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100"><i class="bi bi-search"></i> Filtrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-list"></i> Historial de Movimientos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>Tipo</th>
+                                <th>Medicamento</th>
+                                <th>Lote</th>
+                                <th>Cantidad</th>
+                                <th>Destino/Origen</th>
+                                <th>Responsable</th
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>05/11/2025 10:30</td>
+                                <td><span class="badge bg-success"><i class="bi bi-arrow-down"></i> Entrada</span></td>
+                                <td>Paracetamol 500mg</td>
+                                <td>L2024-001</td>
+                                <td>200</td>
+                                <td>Almacén Central</td>
+                                <td>Dr. García</td>
+                            </tr>
+                            <tr>
+                                <td>05/11/2025 09:15</td>
+                                <td><span class="badge bg-primary"><i class="bi bi-arrow-up"></i> Salida</span></td>
+                                <td>Ibuprofeno 400mg</td>
+                                <td>L2023-045</td>
+                                <td>50</td>
+                                <td>Piso 3 - Medicina Interna</td>
+                                <td>Enf. Martínez</td>
+                            </tr>
+                            <tr>
+                                <td>04/11/2025 16:45</td>
+                                <td><span class="badge bg-success"><i class="bi bi-arrow-down"></i> Entrada</span></td>
+                                <td>Omeprazol 20mg</td>
+                                <td>L2024-012</td>
+                                <td>100</td>
+                                <td>Almacén Central</td>
+                                <td>Dr. García</td>
+                            </tr>
+                            <tr>
+                                <td>04/11/2025 14:20</td>
+                                <td><span class="badge bg-primary"><i class="bi bi-arrow-up"></i> Salida</span></td>
+                                <td>Amoxicilina 500mg</td>
+                                <td>L2024-002</td>
+                                <td>30</td>
+                                <td>Piso 2 - Pediatría</td>
+                                <td>Enf. López</td>
+                            </tr>
+                            <tr>
+                                <td>04/11/2025 11:00</td>
+                                <td><span class="badge bg-primary"><i class="bi bi-arrow-up"></i> Salida</span></td>
+                                <td>Metformina 850mg</td>
+                                <td>L2024-033</td>
+                                <td>25</td>
+                                <td>Consultorio Externo</td>
+                                <td>Dr. Ramírez</td>
+                            </tr>
+                            <tr>
+                                <td>03/11/2025 15:30</td>
+                                <td><span class="badge bg-success"><i class="bi bi-arrow-down"></i> Entrada</span></td>
+                                <td>Losartán 50mg</td>
+                                <td>L2024-021</td>
+                                <td>150</td>
+                                <td>Proveedor XYZ</td>
+                                <td>Dr. García</td>
+                            </tr>
+                            <tr>
+                                <td>03/11/2025 10:20</td>
+                                <td><span class="badge bg-primary"><i class="bi bi-arrow-up"></i> Salida</span></td>
+                                <td>Atorvastatina 20mg</td>
+                                <td>L2024-018</td>
+                                <td>40</td>
+                                <td>Piso 4 - Cirugía</td>
+                                <td>Enf. Pérez</td>
+                            </tr>
+                            <tr>
+                                <td>02/11/2025 14:00</td>
+                                <td><span class="badge bg-success"><i class="bi bi-arrow-down"></i> Entrada</span></td>
+                                <td>Cetirizina 10mg</td>
+                                <td>L2024-025</td>
+                                <td>180</td>
+                                <td>Proveedor ABC</td>
+                                <td>Dr. García</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="bi bi-arrow-down-circle"></i> Resumen Entradas (Hoy)</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3>3 movimientos</h3>
+                        <p class="mb-1"><strong>Total unidades:</strong> 450</p>
+                        <small class="text-muted">Última entrada: 10:30</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="bi bi-arrow-up-circle"></i> Resumen Salidas (Hoy)</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3>2 movimientos</h3>
+                        <p class="mb-1"><strong>Total unidades:</strong> 80</p>
+                        <small class="text-muted">Última salida: 09:15</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Registrar Entrada -->
+    <div class="modal fade" id="registrarEntradaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="bi bi-box-arrow-in-down"></i> Registrar Entrada</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Medicamento</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar medicamento...</option>
+                                    <option>Paracetamol 500mg</option>
+                                    <option>Ibuprofeno 400mg</option>
+                                    <option>Amoxicilina 500mg</option>
+                                    <option>Omeprazol 20mg</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cantidad</label>
+                                <input type="number" class="form-control" min="1" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Número de Lote</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Caducidad</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Origen</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar origen...</option>
+                                    <option>Almacén Central</option>
+                                    <option>Proveedor ABC</option>
+                                    <option>Proveedor XYZ</option>
+                                    <option>Donación</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Responsable</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Observaciones</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success">Registrar Entrada</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Registrar Salida -->
+    <div class="modal fade" id="registrarSalidaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-box-arrow-up"></i> Registrar Salida</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Medicamento</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar medicamento...</option>
+                                    <option>Paracetamol 500mg</option>
+                                    <option>Ibuprofeno 400mg</option>
+                                    <option>Amoxicilina 500mg</option>
+                                    <option>Omeprazol 20mg</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Lote</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar lote...</option>
+                                    <option>L2024-001 (Cad: 12/2025)</option>
+                                    <option>L2023-045 (Cad: 03/2026)</option>
+                                    <option>L2024-005 (Cad: 02/2026)</option>
+                                    <option>L2023-045 (Cad: 03/2026)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cantidad</label>
+                                <input type="number" class="form-control" min="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Destino</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>Seleccionar destino...</option>
+                                    <option>Piso 1 - Urgencias</option>
+                                    <option>Piso 2 - Pediatría</option>
+                                    <option>Piso 3 - Medicina Interna</option>
+                                    <option>Piso 4 - Cirugía</option>
+                                    <option>DESECHO</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Solicitante</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Responsable Entrega</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Observaciones</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary">Registrar Salida</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+</body>
+</html>

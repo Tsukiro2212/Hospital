@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Confirmación / Cancelación - HCU</title>
+  <!--  icon -->
+  <link rel="icon" href="#" type="image/x-icon">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <!-- Google Fonts Roboto -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="offcanvas offcanvas-start fs-5" id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00; width: 300px !important;">
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniRecepcion.html" class="nav-link fw-semibold px-3 text-primary">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="agendaCita.html" class="nav-link fw-semibold px-3 text-primary">
+                                Agenda de Citas
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ConsCitas.html" class="nav-link fw-semibold px-3 text-primary">
+                                Consultar Citas
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="ConfCancelacion.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Confirmación / Cancelación
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenido Principal -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-calendar-check"></i> Gestión de Estado de Citas</h3>
+                        <p class="mb-0 mt-2">Administre la confirmación y cancelación de citas médicas</p>
+                    </div>
+                    <div class="card-body">
+                        
+                        
+
+                        <!-- Estadísticas -->
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-warning text-dark">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title"><i class="fas fa-clock"></i> Citas Pendientes</h5>
+                                        <h2 class="mb-0">8</h2>
+                                        <p class="mb-0 small">Por confirmar</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title"><i class="fas fa-check-circle"></i> Citas Confirmadas</h5>
+                                        <h2 class="mb-0">15</h2>
+                                        <p class="mb-0 small">Confirmadas hoy</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-danger text-white">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title"><i class="fas fa-times-circle"></i> Citas Canceladas</h5>
+                                        <h2 class="mb-0">3</h2>
+                                        <p class="mb-0 small">Esta semana</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Información sobre estados -->
+                        <div class="alert alert-info mb-4" role="alert">
+                            <h5 class="alert-heading"><i class="fas fa-info-circle"></i> Estados de las Citas</h5>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <span class="badge bg-warning text-dark">Pendiente</span> - Cita sin confirmar
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <span class="badge bg-success">Confirmada</span> - Cita confirmada por el paciente
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <span class="badge bg-danger">Cancelada</span> - Cita cancelada
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de Citas -->
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>DNI</th>
+                                        <th>Especialidad</th>
+                                        <th>Médico</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>001</td>
+                                        <td>Juan Pérez García</td>
+                                        <td>12345678</td>
+                                        <td>Cardiología</td>
+                                        <td>Dr. López</td>
+                                        <td>15/11/2025</td>
+                                        <td>10:00 AM</td>
+                                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalConfirmar" title="Confirmar Cita">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalCancelar" title="Cancelar Cita">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>002</td>
+                                        <td>María Rodríguez</td>
+                                        <td>87654321</td>
+                                        <td>Pediatría</td>
+                                        <td>Dra. Martínez</td>
+                                        <td>16/11/2025</td>
+                                        <td>11:30 AM</td>
+                                        <td><span class="badge bg-success">Confirmada</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" disabled title="Ya confirmada">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalCancelar" title="Cancelar Cita">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>003</td>
+                                        <td>Carlos Sánchez</td>
+                                        <td>45678912</td>
+                                        <td>Traumatología</td>
+                                        <td>Dr. Ramírez</td>
+                                        <td>17/11/2025</td>
+                                        <td>09:00 AM</td>
+                                        <td><span class="badge bg-danger">Cancelada</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" disabled title="Cita cancelada">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" disabled title="Ya cancelada">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>004</td>
+                                        <td>Ana Torres</td>
+                                        <td>78945612</td>
+                                        <td>Oftalmología</td>
+                                        <td>Dr. Fernández</td>
+                                        <td>18/11/2025</td>
+                                        <td>14:00 PM</td>
+                                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalConfirmar" title="Confirmar Cita">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalCancelar" title="Cancelar Cita">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>005</td>
+                                        <td>Luis Gómez</td>
+                                        <td>15975348</td>
+                                        <td>Dermatología</td>
+                                        <td>Dra. Castro</td>
+                                        <td>19/11/2025</td>
+                                        <td>15:30 PM</td>
+                                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalConfirmar" title="Confirmar Cita">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalCancelar" title="Cancelar Cita">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>006</td>
+                                        <td>Patricia Morales</td>
+                                        <td>35795146</td>
+                                        <td>Ginecología</td>
+                                        <td>Dra. Vega</td>
+                                        <td>20/11/2025</td>
+                                        <td>08:00 AM</td>
+                                        <td><span class="badge bg-success">Confirmada</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-success btn-sm mb-1" disabled title="Ya confirmada">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalCancelar" title="Cancelar Cita">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-info btn-sm mb-1" data-bs-toggle="modal" data-bs-target="#modalDetalle" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Leyenda de Acciones -->
+                        <div class="card bg-light mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-question-circle"></i> Acciones Disponibles</h5>
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <button class="btn btn-success btn-sm"><i class="fas fa-check"></i></button> - Confirmar cita pendiente
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <button class="btn btn-danger btn-sm"><i class="fas fa-times"></i></button> - Cancelar cita
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <button class="btn btn-info btn-sm"><i class="fas fa-eye"></i></button> - Ver detalles completos
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="modalConfirmarLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalConfirmarLabel"><i class="fas fa-check-circle"></i> Confirmar Cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <div class="alert alert-success" role="alert">
+                            <strong><i class="fas fa-info-circle"></i> Información de la Cita</strong>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ID de Cita:</label>
+                            <input type="text" class="form-control" value="001" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Paciente:</label>
+                            <input type="text" class="form-control" value="Juan Pérez García" readonly>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Fecha:</label>
+                                <input type="text" class="form-control" value="15/11/2025" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Hora:</label>
+                                <input type="text" class="form-control" value="10:00 AM" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Especialidad:</label>
+                            <input type="text" class="form-control" value="Cardiología - Dr. López" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notasConfirmacion" class="form-label fw-bold">Notas adicionales (opcional):</label>
+                            <textarea class="form-control" id="notasConfirmacion" rows="3" placeholder="Ingrese observaciones sobre la confirmación..."></textarea>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="notificarPaciente" checked>
+                            <label class="form-check-label" for="notificarPaciente">
+                                Notificar al paciente por SMS/Email
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-arrow-left"></i> Cancelar</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Confirmar Cita</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cancelación -->
+    <div class="modal fade" id="modalCancelar" tabindex="-1" aria-labelledby="modalCancelarLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="modalCancelarLabel"><i class="fas fa-times-circle"></i> Cancelar Cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        <div class="alert alert-danger" role="alert">
+                            <strong><i class="fas fa-exclamation-triangle"></i> Advertencia:</strong> Esta acción cancelará la cita permanentemente.
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ID de Cita:</label>
+                            <input type="text" class="form-control" value="001" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Paciente:</label>
+                            <input type="text" class="form-control" value="Juan Pérez García" readonly>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Fecha:</label>
+                                <input type="text" class="form-control" value="15/11/2025" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Hora:</label>
+                                <input type="text" class="form-control" value="10:00 AM" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="motivoCancelacion" class="form-label fw-bold">Motivo de cancelación: <span class="text-danger">*</span></label>
+                            <select class="form-select" id="motivoCancelacion" required>
+                                <option value="">Seleccione un motivo...</option>
+                                <option value="paciente">Solicitud del paciente</option>
+                                <option value="medico">Médico no disponible</option>
+                                <option value="emergencia">Emergencia hospitalaria</option>
+                                <option value="duplicada">Cita duplicada</option>
+                                <option value="error">Error en el registro</option>
+                                <option value="otro">Otro motivo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="detallesCancelacion" class="form-label fw-bold">Detalles adicionales:</label>
+                            <textarea class="form-control" id="detallesCancelacion" rows="3" placeholder="Ingrese detalles sobre la cancelación..."></textarea>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="notificarCancelacion" checked>
+                            <label class="form-check-label" for="notificarCancelacion">
+                                Notificar al paciente sobre la cancelación
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="reagendarCita">
+                            <label class="form-check-label" for="reagendarCita">
+                                Ofrecer reagendar cita automáticamente
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-arrow-left"></i> Volver</button>
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-times"></i> Cancelar Cita</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalle -->
+    <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="modalDetalleLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="modalDetalleLabel"><i class="fas fa-info-circle"></i> Detalle Completo de la Cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <h5 class="border-bottom pb-2"><i class="fas fa-id-card"></i> Información de la Cita</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">ID de Cita:</label>
+                            <p class="text-muted">001</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Estado Actual:</label>
+                            <p><span class="badge bg-warning text-dark">Pendiente</span></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <h5 class="border-bottom pb-2"><i class="fas fa-user"></i> Datos del Paciente</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Nombre Completo:</label>
+                            <p class="text-muted">Juan Pérez García</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">DNI:</label>
+                            <p class="text-muted">12345678</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Teléfono:</label>
+                            <p class="text-muted">+52 555 1234 567</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Email:</label>
+                            <p class="text-muted">juan.perez@email.com</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <h5 class="border-bottom pb-2"><i class="fas fa-hospital"></i> Información Médica</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Especialidad:</label>
+                            <p class="text-muted">Cardiología</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Médico Asignado:</label>
+                            <p class="text-muted">Dr. López</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Fecha de la Cita:</label>
+                            <p class="text-muted">15/11/2025</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Hora:</label>
+                            <p class="text-muted">10:00 AM</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Consultorio:</label>
+                            <p class="text-muted">Consultorio 3 - Piso 2</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold">Tipo de Consulta:</label>
+                            <p class="text-muted">Primera Vez</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="fw-bold">Motivo de Consulta:</label>
+                            <p class="text-muted">Control de presión arterial y revisión general del sistema cardiovascular</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="fw-bold">Observaciones:</label>
+                            <p class="text-muted">Paciente solicita traer estudios previos de electrocardiograma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+                  <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+
+  </body>
+</html>

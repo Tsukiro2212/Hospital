@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dietas Pacientes - HCU</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <!-- Header -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light border-bottom border-body shadow-sm bg-white text-primary" >
+            <div class="container">
+                <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase letter-spacing">
+                    HCU
+                </a> 
+
+                <button class="navbar-toggler" type="button"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+      
+                <div class="offcanvas offcanvas-start  fs-5 " id="offcanvasNavbar" tabindex="-1" aria-labelledby="offcanvasNavbar" style="background-color: #ff8c00;  width: 300px !important;"  >
+
+                    <div class="offcanvas-header text-white">
+                        <h5 class="offcanvas-title fs-2" id="offcanvasNavbar">M E N U</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="IniComida.html" class="nav-link fw-semibold px-3 active text-primary" aria-current="page">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="MenuDiarios.html" class="nav-link fw-semibold px-3 text-primary">
+                                    Menús Diarios
+                            </a>    
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="DietaPaciente.html" class="nav-link fw-semibold px-3 text-primary">
+                                Dietas Pacientes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="EntregHab.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Entrega por Habitación
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="InventAlim.html" class="nav-link  fw-semibold px-3 text-primary">
+                                Inventario de Alimentos
+                            </a>
+                        </li>
+
+                         <li class="nav-item">
+                            <a href="RepdeConsumo.html" class="nav-link  fw-semibold px-3 text-primary">
+                               Reportes de Consumo
+                            </a>
+                        </li>
+                     
+                    </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="container my-5">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="text-primary mb-4">
+          <i class="fas fa-utensils me-2"></i>Dietas Pacientes
+        </h1>
+      </div>
+    </div>
+
+    <!-- Formulario de Búsqueda -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-primary">Buscar Paciente</h5>
+            <div class="mb-3">
+              <label class="form-label">Número de Habitación</label>
+              <input type="text" class="form-control" placeholder="Ej: 101">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nombre del Paciente</label>
+              <input type="text" class="form-control" placeholder="Nombre completo">
+            </div>
+            <button class="btn btn-primary w-100">
+              <i class="fas fa-search me-2"></i>Buscar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title text-primary">Nueva Dieta</h5>
+            <p class="text-muted">Registra una nueva dieta para un paciente</p>
+            <button class="btn btn-success w-100">
+              <i class="fas fa-plus me-2"></i>Agregar Nueva Dieta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Dietas -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Dietas Activas</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Habitación</th>
+                    <th>Paciente</th>
+                    <th>Tipo de Dieta</th>
+                    <th>Fecha Inicio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>101</td>
+                    <td>Juan Pérez</td>
+                    <td><span class="badge bg-info">Normal</span></td>
+                    <td>05/11/2025</td>
+                    <td>
+                      <button class="btn btn-sm btn-warning me-1">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>102</td>
+                    <td>María García</td>
+                    <td><span class="badge bg-warning">Blanda</span></td>
+                    <td>04/11/2025</td>
+                    <td>
+                      <button class="btn btn-sm btn-warning me-1">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>103</td>
+                    <td>Carlos López</td>
+                    <td><span class="badge bg-danger">Líquida</span></td>
+                    <td>03/11/2025</td>
+                    <td>
+                      <button class="btn btn-sm btn-warning me-1">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+<!--fin contenido-->
+ <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+
+  
+</body>
+</html>

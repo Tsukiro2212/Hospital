@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Consulta de Citas - HCU</title>
+  <link rel="icon" href="#" type="image/x-icon">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light border-bottom shadow-sm bg-white">
+      <div class="container">
+        <a href="index.html" class="navbar-brand text-primary fw-bold fs-4 text-uppercase">
+          HCU
+        </a> 
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="offcanvas offcanvas-start fs-5 bg-warning" id="offcanvasNavbar" style="width: 300px !important;">
+          <div class="offcanvas-header text-white">
+            <h5 class="offcanvas-title fs-2">M E N U</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+          </div>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="IniRecepcion.html" class="nav-link fw-semibold px-3 text-primary">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a href="agendaCita.html" class="nav-link fw-semibold px-3 text-primary">Agenda de Citas</a>
+            </li>
+            <li class="nav-item">
+              <a href="ConsCitas.html" class="nav-link fw-semibold px-3 active text-primary">Consultar Citas</a>
+            </li>
+            <li class="nav-item">
+              <a href="ConfCancelacion.html" class="nav-link fw-semibold px-3 text-primary">Confirmación / Cancelación</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container mt-4">
+    
+    <!-- Estadísticas -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="card text-white bg-primary h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-calendar-check fs-1"></i>
+            <h3 class="card-title mt-2 mb-1 display-5" id="totalCitas">12</h3>
+            <p class="card-text">Total de Citas</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-warning h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-clock-history fs-1"></i>
+            <h3 class="card-title mt-2 mb-1 display-5" id="citasPendientes">5</h3>
+            <p class="card-text">Pendientes</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-success h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-check-circle fs-1"></i>
+            <h3 class="card-title mt-2 mb-1 display-5" id="citasConfirmadas">4</h3>
+            <p class="card-text">Confirmadas</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-white bg-info h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-calendar-event fs-1"></i>
+            <h3 class="card-title mt-2 mb-1 display-5" id="citasHoy">2</h3>
+            <p class="card-text">Citas Hoy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de Filtros -->
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtros de Búsqueda</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-search"></i> Buscar por NSS o Nombre
+            </label>
+            <input type="text" class="form-control" id="searchInput" placeholder="Ingrese NSS o nombre del paciente">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-calendar3"></i> Fecha Inicio
+            </label>
+            <input type="date" class="form-control" id="fechaInicio">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-calendar3"></i> Fecha Fin
+            </label>
+            <input type="date" class="form-control" id="fechaFin">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-filter"></i> Estado
+            </label>
+            <select class="form-select" id="filtroEstado">
+              <option value="">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmada">Confirmada</option>
+              <option value="cancelada">Cancelada</option>
+              <option value="completada">Completada</option>
+            </select>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-primary w-100" onclick="aplicarFiltros()">
+              <i class="bi bi-search"></i> Filtrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Citas -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-table"></i> Listado de Citas</h5>
+        <button class="btn btn-success btn-sm" onclick="exportarExcel()">
+          <i class="bi bi-file-earmark-excel"></i> Exportar
+        </button>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th class="text-center">ID</th>
+                <th class="text-center">NSS</th>
+                <th>Nombre Completo</th>
+                <th class="text-center">Fecha</th>
+                <th class="text-center">Hora</th>
+                <th>Médico</th>
+                <th class="text-center">Consultorio</th>
+                <th class="text-center">Estado</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+              <!-- Las filas se generan dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer">
+        <!-- Paginación -->
+        <nav>
+          <ul class="pagination justify-content-center mb-0" id="paginacion">
+            <li class="page-item disabled">
+              <a class="page-link" href="#" onclick="return false;">Anterior</a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#" onclick="cambiarPagina(1); return false;">1</a></li>
+            <li class="page-item"><a class="page-link" href="#" onclick="cambiarPagina(2); return false;">2</a></li>
+            <li class="page-item"><a class="page-link" href="#" onclick="cambiarPagina(3); return false;">3</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#" onclick="return false;">Siguiente</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalles -->
+  <div class="modal fade" id="modalDetalles" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"><i class="bi bi-info-circle"></i> Detalles de la Cita</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">ID de Cita</label>
+                <p class="fs-5" id="detalle-id">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Número de Seguro Social</label>
+                <p class="fs-5" id="detalle-nss">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Nombre Completo</label>
+                <p class="fs-5" id="detalle-nombre">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Fecha de Nacimiento</label>
+                <p class="fs-5" id="detalle-nacimiento">-</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Fecha de Cita</label>
+                <p class="fs-5" id="detalle-fecha">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Hora</label>
+                <p class="fs-5" id="detalle-hora">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Médico Asignado</label>
+                <p class="fs-5" id="detalle-medico">-</p>
+              </div>
+              
+              <div class="mb-3">
+                <label class="fw-bold text-muted small">Consultorio</label>
+                <p class="fs-5" id="detalle-consultorio">-</p>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="mb-3">
+            <label class="fw-bold text-muted small">Motivo de Consulta</label>
+            <p class="fs-6" id="detalle-motivo">-</p>
+          </div>
+          
+          <div class="mb-3">
+            <label class="fw-bold text-muted small">Observaciones</label>
+            <p class="fs-6" id="detalle-observaciones">-</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" onclick="confirmarCita()">
+            <i class="bi bi-check-circle"></i> Confirmar Cita
+          </button>
+          <button type="button" class="btn btn-danger" onclick="cancelarCita()">
+            <i class="bi bi-x-circle"></i> Cancelar Cita
+          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Datos de ejemplo
+    const citasEjemplo = [
+      { id: 1, nss: '12345678901', nombre: 'Juan Pérez García', nacimiento: '15/03/1985', fecha: '2025-11-10', hora: '09:00', medico: 'Dr. Martínez López', consultorio: '201', estado: 'pendiente', motivo: 'Control general', observaciones: 'Paciente en ayunas' },
+      { id: 2, nss: '23456789012', nombre: 'María González Rodríguez', nacimiento: '22/07/1990', fecha: '2025-11-10', hora: '10:00', medico: 'Dra. Sánchez Ruiz', consultorio: '103', estado: 'confirmada', motivo: 'Seguimiento diabetes', observaciones: 'Traer estudios previos' },
+      { id: 3, nss: '34567890123', nombre: 'Carlos Ramírez Torres', nacimiento: '08/12/1978', fecha: '2025-11-11', hora: '11:30', medico: 'Dr. López Hernández', consultorio: '205', estado: 'pendiente', motivo: 'Consulta cardiología', observaciones: '' },
+      { id: 4, nss: '45678901234', nombre: 'Ana Martínez Flores', nacimiento: '30/05/1995', fecha: '2025-11-11', hora: '14:00', medico: 'Dra. García Méndez', consultorio: '102', estado: 'confirmada', motivo: 'Control prenatal', observaciones: 'Segunda consulta' },
+      { id: 5, nss: '56789012345', nombre: 'Luis Hernández Castro', nacimiento: '19/09/1982', fecha: '2025-11-12', hora: '08:30', medico: 'Dr. Rodríguez Silva', consultorio: '304', estado: 'cancelada', motivo: 'Ortopedia', observaciones: 'Paciente canceló por motivos personales' },
+      { id: 6, nss: '67890123456', nombre: 'Patricia Díaz Morales', nacimiento: '14/01/1988', fecha: '2025-11-12', hora: '15:00', medico: 'Dra. Torres Ramírez', consultorio: '201', estado: 'pendiente', motivo: 'Dermatología', observaciones: '' },
+      { id: 7, nss: '78901234567', nombre: 'Roberto Silva Vega', nacimiento: '25/06/1976', fecha: '2025-11-13', hora: '09:30', medico: 'Dr. Martínez López', consultorio: '201', estado: 'confirmada', motivo: 'Oftalmología', observaciones: 'Renovación de lentes' },
+      { id: 8, nss: '89012345678', nombre: 'Laura Jiménez Ortiz', nacimiento: '11/11/1992', fecha: '2025-11-13', hora: '16:00', medico: 'Dra. Sánchez Ruiz', consultorio: '103', estado: 'pendiente', motivo: 'Medicina interna', observaciones: '' }
+    ];
+
+    let citasActuales = [...citasEjemplo];
+    let citaSeleccionada = null;
+
+    function renderizarTabla() {
+      const tbody = document.getElementById('cuerpoTabla');
+      tbody.innerHTML = '';
+
+      citasActuales.forEach(cita => {
+        const estadoBadge = obtenerBadgeEstado(cita.estado);
+        const fila = `
+          <tr>
+            <td class="text-center fw-bold">${cita.id}</td>
+            <td class="text-center">${cita.nss}</td>
+            <td>${cita.nombre}</td>
+            <td class="text-center">${cita.fecha}</td>
+            <td class="text-center">${cita.hora}</td>
+            <td>${cita.medico}</td>
+            <td class="text-center">${cita.consultorio}</td>
+            <td class="text-center">${estadoBadge}</td>
+            <td class="text-center">
+              <div class="btn-group btn-group-sm" role="group">
+                <button class="btn btn-info" onclick="verDetalles(${cita.id})" title="Ver detalles">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-success" onclick="confirmarCitaDirecta(${cita.id})" title="Confirmar">
+                  <i class="bi bi-check-lg"></i>
+                </button>
+                <button class="btn btn-danger" onclick="cancelarCitaDirecta(${cita.id})" title="Cancelar">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        tbody.innerHTML += fila;
+      });
+    }
+
+    function obtenerBadgeEstado(estado) {
+      const badges = {
+        'pendiente': '<span class="badge bg-warning text-dark">Pendiente</span>',
+        'confirmada': '<span class="badge bg-success">Confirmada</span>',
+        'cancelada': '<span class="badge bg-danger">Cancelada</span>',
+        'completada': '<span class="badge bg-secondary">Completada</span>'
+      };
+      return badges[estado] || '<span class="badge bg-secondary">Sin estado</span>';
+    }
+
+    function verDetalles(id) {
+      const cita = citasEjemplo.find(c => c.id === id);
+      if (cita) {
+        citaSeleccionada = cita;
+        document.getElementById('detalle-id').textContent = cita.id;
+        document.getElementById('detalle-nss').textContent = cita.nss;
+        document.getElementById('detalle-nombre').textContent = cita.nombre;
+        document.getElementById('detalle-nacimiento').textContent = cita.nacimiento;
+        document.getElementById('detalle-fecha').textContent = cita.fecha;
+        document.getElementById('detalle-hora').textContent = cita.hora;
+        document.getElementById('detalle-medico').textContent = cita.medico;
+        document.getElementById('detalle-consultorio').textContent = cita.consultorio;
+        document.getElementById('detalle-motivo').textContent = cita.motivo;
+        document.getElementById('detalle-observaciones').textContent = cita.observaciones || 'Sin observaciones';
+        
+        new bootstrap.Modal(document.getElementById('modalDetalles')).show();
+      }
+    }
+
+    function confirmarCitaDirecta(id) {
+      const cita = citasEjemplo.find(c => c.id === id);
+      if (cita && cita.estado !== 'confirmada') {
+        cita.estado = 'confirmada';
+        renderizarTabla();
+        actualizarEstadisticas();
+        alert('Cita confirmada exitosamente');
+      }
+    }
+
+    function cancelarCitaDirecta(id) {
+      if (confirm('¿Está seguro de cancelar esta cita?')) {
+        const cita = citasEjemplo.find(c => c.id === id);
+        if (cita) {
+          cita.estado = 'cancelada';
+          renderizarTabla();
+          actualizarEstadisticas();
+          alert('Cita cancelada exitosamente');
+        }
+      }
+    }
+
+    function confirmarCita() {
+      if (citaSeleccionada) {
+        citaSeleccionada.estado = 'confirmada';
+        renderizarTabla();
+        actualizarEstadisticas();
+        bootstrap.Modal.getInstance(document.getElementById('modalDetalles')).hide();
+        alert('Cita confirmada exitosamente');
+      }
+    }
+
+    function cancelarCita() {
+      if (citaSeleccionada && confirm('¿Está seguro de cancelar esta cita?')) {
+        citaSeleccionada.estado = 'cancelada';
+        renderizarTabla();
+        actualizarEstadisticas();
+        bootstrap.Modal.getInstance(document.getElementById('modalDetalles')).hide();
+        alert('Cita cancelada exitosamente');
+      }
+    }
+
+    function aplicarFiltros() {
+      const busqueda = document.getElementById('searchInput').value.toLowerCase();
+      const estado = document.getElementById('filtroEstado').value;
+      
+      citasActuales = citasEjemplo.filter(cita => {
+        const coincideBusqueda = busqueda === '' || 
+          cita.nss.includes(busqueda) || 
+          cita.nombre.toLowerCase().includes(busqueda);
+        
+        const coincideEstado = estado === '' || cita.estado === estado;
+        
+        return coincideBusqueda && coincideEstado;
+      });
+      
+      renderizarTabla();
+    }
+
+    function actualizarEstadisticas() {
+      document.getElementById('totalCitas').textContent = citasEjemplo.length;
+      document.getElementById('citasPendientes').textContent = 
+        citasEjemplo.filter(c => c.estado === 'pendiente').length;
+      document.getElementById('citasConfirmadas').textContent = 
+        citasEjemplo.filter(c => c.estado === 'confirmada').length;
+      
+      const hoy = new Date().toISOString().split('T')[0];
+      document.getElementById('citasHoy').textContent = 
+        citasEjemplo.filter(c => c.fecha === hoy).length;
+    }
+
+    function exportarExcel() {
+      alert('Funcionalidad de exportación a Excel. Aquí se integraría con el backend.');
+    }
+
+    function cambiarPagina(num) {
+      alert('Cambiar a página ' + num);
+    }
+
+    // Búsqueda en tiempo real
+    document.getElementById('searchInput').addEventListener('input', aplicarFiltros);
+
+    // Inicializar
+    renderizarTabla();
+    actualizarEstadisticas();
+  </script>
+
+    <!--fin contenido-->
+<footer class="text-white py-3" style="background: linear-gradient(90deg, #59d0ff, #4d7cff);">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-md-2 col-12 text-center text-md-start mb-2 mb-md-0">
+          <img src="./Imagenes/footer/footer logo.png" alt="mi logo" class="img-fluid" style="max-width: 80px; height: auto;">
+        </div>
+        
+        
+        <div class="col-md-10 col-12 text-center">
+          
+          <div class="d-flex justify-content-center gap-3 mb-2">
+            <a href="https://www.facebook.com/alejandro.luna.jr.2025?locale=es_LA" class="text-white" aria-label="Facebook">
+              <i class="fab fa-facebook-f fa-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/alex.lues22?igsh=MXV6dXJ1YWVvMmtydA==" class="text-white" aria-label="Instagram">
+              <i class="fab fa-instagram fa-lg"></i>
+            </a>
+            <a href="https://www.tiktok.com/@tu_usuario" class="text-white" aria-label="TikTok">
+              <i class="fab fa-tiktok fa-lg"></i>
+            </a>
+            <a href="https://wa.me/tu_numero" class="text-white" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp fa-lg"></i>
+            </a>
+          </div>
+  
+          <div>
+            <small>&copy;Todos los derechos reservados a Familia Hestia futuro programador fullstack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- jQuery -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <!-- Bootstrap tooltips -->
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <!-- Bootstrap core JavaScript -->
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <!--core JavaScript -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <script type="text/javascript"></script>
+  
+</body>
+</html>
